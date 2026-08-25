@@ -1,7 +1,7 @@
 {
   "name": "web-docx-layout",
   "version": "1.0.0",
-  "private": false,
+  "private": true,
   "description": "Compare Web and Microsoft Word layouts generated from the same document model.",
   "license": "MIT",
   "type": "module",
