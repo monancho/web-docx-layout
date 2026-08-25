@@ -2,6 +2,8 @@
 
 # Web DOCX Layout
 
+[![Structural CI](https://github.com/monancho/web-docx-layout/actions/workflows/ci.yml/badge.svg)](https://github.com/monancho/web-docx-layout/actions/workflows/ci.yml)
+
 This focused technical reference generates Web and DOCX output from one physical document/layout state, renders the DOCX with actual Microsoft Word, and records measurable Web-to-Word layout deltas as structured JSON evidence.
 
 ## Why this exists

@@ -2,6 +2,8 @@
 
 # Web DOCX Layout
 
+[![Structural CI](https://github.com/monancho/web-docx-layout/actions/workflows/ci.yml/badge.svg)](https://github.com/monancho/web-docx-layout/actions/workflows/ci.yml)
+
 하나의 문서·레이아웃 상태를 물리 단위로 해석해 Web과 DOCX를 생성하고, DOCX를 실제 Microsoft Word로 렌더링합니다. Web과 Word의 PDF에서 같은 텍스트 위치를 측정해 조판 차이를 JSON 증거로 남기는 소규모 기술 레퍼런스입니다.
 
 ## 왜 만들었나
