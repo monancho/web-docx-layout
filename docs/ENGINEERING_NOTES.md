@@ -96,3 +96,21 @@ hashing에는 적합하지만 semantic, geometry, renderer 차이를 숨기는 �
 ## 측정이 증명하지 않는 것
 
 Anchor 비교는 PDF text block의 좌상단 x/y 좌표와 page geometry를 비교합니다. 주요 조판 drift를 찾는 regression evidence이지 pixel diff, glyph-level equivalence, 자동 pagination 증명, 임의 DOCX 호환성 인증은 아닙니다. Microsoft Word 16.0 결과와 reference renderer 결과도 별도 상태로 취급합니다.
+
+## 6. Shared physical state와 renderer-led pagination divergence
+
+### 문제
+
+Web과 DOCX adapter가 같은 A4 geometry, margin, font size, exact line height와 table content를 받아도 automatic page boundary가 같다고 단정할 수 없습니다. 기존 reference fixture는 explicit page break를 사용하므로 이 질문을 검증하지 못했습니다.
+
+### 원인
+
+CSS print layout과 Microsoft Word table layout은 page-break opportunity, repeated table header, row sizing과 남은 page area를 각자의 layout engine에서 계산합니다. Format-neutral physical input은 의미와 치수를 공유하지만 renderer 내부 pagination algorithm까지 공유하지 않습니다.
+
+### 해결
+
+[`page-flow-fixture.ts`](../src/page-flow-fixture.ts)는 explicit break가 없는 63행 table과 마지막 content marker만 사용합니다. [`renderWebFlow`](../src/render-web.ts)는 고정 page wrapper 없이 CSS `@page`에 flow를 맡기고, DOCX는 같은 resolved state를 Word에 맡깁니다. 비교기는 fixture별 evidence state와 limitation을 받아 이 경로를 explicit-break 증거와 구분합니다.
+
+### 검증
+
+Microsoft Edge 151 headless print는 3페이지, native Microsoft Word 16.0은 2페이지를 생성했습니다. 두 PDF 모두 63번째 row와 마지막 marker를 포함했고, renderer metadata와 artifact SHA-256은 [`page-flow-comparison.json`](../evidence/page-flow-comparison.json)에 기록됩니다. 이 결과는 해당 fixture와 renderer version에 한정되며, 어느 pagination이 보편적으로 옳다는 주장이나 shared pagination 구현이 아닙니다.

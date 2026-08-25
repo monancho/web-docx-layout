@@ -23,3 +23,7 @@ Web HTML과 DOCX는 하나의 resolved model에서 생성됩니다. Edge PDF와 
 ## 6. Anchor 비교의 증명 범위를 제한한다
 
 비교기는 fixture configuration에 선언된 text anchor의 PDF 좌표와 page geometry를 측정합니다. 이는 선택한 fixture의 regression signal을 제공합니다. Pixel-perfect equality, 임의 문서 fidelity, 모든 줄의 동일성은 증명하지 않습니다. 출력 페이지 수가 같다는 사실도 explicit page break 보존의 충분한 증거가 아니므로 OOXML 구조를 별도로 검사합니다.
+
+## 7. Automatic page flow는 renderer별 결과로 측정한다
+
+명시적 page break가 없는 문서의 pagination은 현재 Edge와 Microsoft Word가 각각 수행합니다. 공통 resolved physical state가 같다는 이유로 page boundary까지 같다고 가정하지 않습니다. Page count, required content, renderer identity와 version을 fixture별 evidence로 기록하되, shared pagination engine이 없는 상태를 정확히 공개합니다.

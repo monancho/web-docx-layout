@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-08-25T16:15:05.215656+00:00",
+  "fixture": "page-flow",
+  "scope": "One independent A4 table-flow fixture without an explicit page break",
+  "states": {
+    "docxGenerated": "PASS",
+    "microsoftWordRendered": "PASS",
+    "referenceRendererPassed": "NOT_RUN",
+    "pixelPerfectEquality": "NOT_CLAIMED",
+    "explicitPageBreak": "NOT_PRESENT",
+    "automaticPagination": "MEASURED_PER_RENDERER"
+  },
+  "renderers": {
+    "web": {
+      "renderer": "Microsoft Edge headless print",
+      "version": "151.0.4129.107",
+      "output": "page-flow-web.pdf"
+    },
+    "nativeDocument": {
+      "renderer": "Microsoft Word",
+      "version": "16.0",
+      "automationProcessIdentified": true,
+      "pageCount": 2,
+      "pageWidthPt": 595.25,
+      "pageHeightPt": 841.85,
+      "marginTopPt": 72,
+      "marginRightPt": 72,
+      "marginBottomPt": 72,
+      "marginLeftPt": 72,
+      "output": "page-flow-word.pdf"
+    }
+  },
+  "files": {
+    "docx": {
+      "path": "page-flow.docx",
+      "sha256": "85fec639be6ed402af72ec127007062becf06ab904570de5e9e921c74e45f0e5"
+    },
+    "webPdf": {
+      "path": "page-flow-web.pdf",
+      "sha256": "fae79de8c3000d5100005dcf24a9c3e286ff24361b057fd3e0415712f9773e74"
+    },
+    "wordPdf": {
+      "path": "page-flow-word.pdf",
+      "sha256": "a9850d16c69bb4380bde315e3683ed184052c9585a8810625cf113bf03c928d0"
+    }
+  },
+  "pageCount": {
+    "web": 3,
+    "word": 2,
+    "match": false
+  },
+  "pageGeometry": {
+    "web": [
+      {
+        "widthPt": 594.96,
+        "heightPt": 841.92
+      },
+      {
+        "widthPt": 594.96,
+        "heightPt": 841.92
+      },
+      {
+        "widthPt": 594.96,
+        "heightPt": 841.92
+      }
+    ],
+    "word": [
+      {
+        "widthPt": 595.2,
+        "heightPt": 841.8
+      },
+      {
+        "widthPt": 595.2,
+        "heightPt": 841.8
+      }
+    ],
+    "maxWidthDeltaPt": 0.24,
+    "maxHeightDeltaPt": 0.12
+  },
+  "anchorComparison": {
+    "items": [
+      {
+        "name": "flowTitle",
+        "page": 1,
+        "query": "Renderer-led Page Flow Reference",
+        "web": {
+          "xPt": 72.0,
+          "yPt": 72.37,
+          "text": "Renderer-led Page Flow Reference |"
+        },
+        "word": {
+          "xPt": 72.02,
+          "yPt": 72.89,
+          "text": "Renderer-led Page Flow Reference  |"
+        },
+        "deltaPt": {
+          "x": 0.02,
+          "y": 0.52
+        }
+      },
+      {
+        "name": "flowIntroduction",
+        "page": 1,
+        "query": "This fixture has no explicit page break",
+        "web": {
+          "xPt": 72.0,
+          "yPt": 102.55,
+          "text": "This fixture has no explicit page break. Microsoft Edge and Microsoft Word paginate the | same resolved physical state independently. |"
+        },
+        "word": {
+          "xPt": 72.02,
+          "yPt": 102.95,
+          "text": "This fixture has no explicit page break. Microsoft Edge and Microsoft Word paginate the  | same resolved physical state independently.  |"
+        },
+        "deltaPt": {
+          "x": 0.02,
+          "y": 0.4
+        }
+      },
+      {
+        "name": "firstRow",
+        "page": 1,
+        "query": "Independent renderer-led table flow checkpoint 01",
+        "web": {
+          "xPt": 78.69,
+          "yPt": 160.3,
+          "text": "01 | Independent renderer-led table flow checkpoint 01 |"
+        },
+        "word": {
+          "xPt": 78.26,
+          "yPt": 160.91,
+          "text": "01  | Independent renderer-led table flow checkpoint 01  |"
+        },
+        "deltaPt": {
+          "x": -0.43,
+          "y": 0.61
+        }
+      }
+    ],
+    "maxAbsoluteDeltaPt": {
+      "x": 0.43,
+      "y": 0.61
+    }
+  },
+  "contentChecks": {
+    "Independent renderer-led table flow checkpoint 63": {
+      "web": true,
+      "word": true
+    },
+    "Final independent flow marker remains present": {
+      "web": true,
+      "word": true
+    }
+  },
+  "limitations": [
+    "The observed page count applies only to this fixture and the recorded renderer versions.",
+    "This fixture measures renderer-led flow; it does not implement or prove shared pagination.",
+    "Browser and Word PDF outputs are evidence; neither PDF is the source representation.",
+    "No pixel-perfect or cross-version Word fidelity claim is made."
+  ]
+}

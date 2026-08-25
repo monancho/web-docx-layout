@@ -84,6 +84,12 @@ def validate_anchor_config(config: dict) -> None:
         if not isinstance(page, int) or page < 1:
             raise ValueError(f"Anchor page must be a positive integer: {name}")
         names.add(name)
+    evidence_states = config.get("evidenceStates", {})
+    if not isinstance(evidence_states, dict) or any(not isinstance(key, str) or not isinstance(value, str) for key, value in evidence_states.items()):
+        raise ValueError("evidenceStates must be an object of string values")
+    limitations = config.get("limitations")
+    if limitations is not None and (not isinstance(limitations, list) or any(not isinstance(item, str) or not item.strip() for item in limitations)):
+        raise ValueError("limitations must be a list of non-empty strings")
 
 
 def digest(path: Path) -> str:
@@ -179,17 +185,25 @@ def main() -> None:
     if missing_text:
         raise ValueError(f"Required text is missing from renderer output: {', '.join(missing_text)}")
 
+    states = {
+        "docxGenerated": "PASS",
+        "microsoftWordRendered": "PASS",
+        "referenceRendererPassed": "NOT_RUN",
+        "pixelPerfectEquality": "NOT_CLAIMED",
+        "explicitPageBreak": "STRUCTURALLY_TESTED_SEPARATELY",
+    }
+    states.update(config.get("evidenceStates", {}))
+    limitations = config.get("limitations", [
+        "Measurements cover only the committed fixture and configured text anchors.",
+        "Matching page count does not prove that a semantic page-break instruction was preserved.",
+        "Browser and Word PDF outputs are evidence; neither PDF is the source representation.",
+        "No pixel-perfect or cross-version Word fidelity claim is made.",
+    ])
     evidence = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "fixture": config["fixture"],
         "scope": config["scope"],
-        "states": {
-            "docxGenerated": "PASS",
-            "microsoftWordRendered": "PASS",
-            "referenceRendererPassed": "NOT_RUN",
-            "pixelPerfectEquality": "NOT_CLAIMED",
-            "explicitPageBreak": "STRUCTURALLY_TESTED_SEPARATELY",
-        },
+        "states": states,
         "renderers": {"web": web_metadata, "nativeDocument": word_metadata},
         "files": {
             "docx": {"path": docx_path.name, "sha256": digest(docx_path)},
@@ -211,12 +225,7 @@ def main() -> None:
             },
         },
         "contentChecks": content_checks,
-        "limitations": [
-            "Measurements cover only the committed fixture and configured text anchors.",
-            "Matching page count does not prove that a semantic page-break instruction was preserved.",
-            "Browser and Word PDF outputs are evidence; neither PDF is the source representation.",
-            "No pixel-perfect or cross-version Word fidelity claim is made.",
-        ],
+        "limitations": limitations,
     }
     output_path = Path(args.output).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -5,8 +5,10 @@ import JSZip from "jszip";
 import { referenceFixture } from "./fixture.js";
 import { renderDocx } from "./render-docx.js";
 import { renderWeb } from "./render-web.js";
+import { renderWebFlow } from "./render-web.js";
 import { resolveLayout } from "./resolve.js";
 import { canonicalizeDocxPackaging, generateHyperlinkFixture } from "./docx-package-reproducibility.js";
+import { pageFlowFixture } from "./page-flow-fixture.js";
 
 test("relative line height resolves once to a format-neutral physical value", () => {
   const resolved = resolveLayout(referenceFixture);
@@ -61,4 +63,20 @@ test("DOCX packaging canonicalization makes repeated hyperlink fixtures byte-ide
   const document = await zip.file("word/document.xml")?.async("string");
   assert.match(relationships ?? "", /Id="rIdCanonicalExternal1"[^>]*Target="https:\/\/example\.com\/layout"/);
   assert.match(document ?? "", /r:id="rIdCanonicalExternal1"/);
+});
+
+test("the page-flow fixture delegates pagination without inserting an explicit break", async () => {
+  const resolved = resolveLayout(pageFlowFixture);
+  const web = renderWebFlow(resolved);
+  const zip = await JSZip.loadAsync(await renderDocx(resolved));
+  const documentXml = await zip.file("word/document.xml")?.async("string");
+  assert.ok(documentXml);
+  assert.doesNotMatch(web, /data-page=|break-after:page/);
+  assert.match(web, /@page\{size:210mm 297mm;margin:25\.4mm 25\.4mm 25\.4mm 25\.4mm\}/);
+  assert.doesNotMatch(documentXml, /w:type="page"/);
+  assert.match(web, /checkpoint 63/);
+  assert.match(documentXml, /checkpoint 63/);
+  assert.match(web, /Final independent flow marker remains present/);
+  assert.match(documentXml, /Final independent flow marker remains present/);
+  assert.throws(() => renderWebFlow(resolveLayout(referenceFixture)), /without explicit page breaks/);
 });

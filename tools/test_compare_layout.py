@@ -62,12 +62,21 @@ class EvidenceValidationTests(unittest.TestCase):
             compare_layout.validate_word_metadata({**metadata, "pageCount": 1}, pdf, 2)
 
     def test_anchor_configuration_requires_unique_valid_entries(self) -> None:
-        compare_layout.validate_anchor_config({"anchors": [{"name": "title", "text": "Title", "page": 1}]})
+        compare_layout.validate_anchor_config({
+            "anchors": [{"name": "title", "text": "Title", "page": 1}],
+            "evidenceStates": {"explicitPageBreak": "NOT_PRESENT"},
+            "limitations": ["Fixture-scoped evidence."],
+        })
         with self.assertRaisesRegex(ValueError, "unique"):
             compare_layout.validate_anchor_config({"anchors": [
                 {"name": "title", "text": "One", "page": 1},
                 {"name": "title", "text": "Two", "page": 1},
             ]})
+        with self.assertRaisesRegex(ValueError, "evidenceStates"):
+            compare_layout.validate_anchor_config({
+                "anchors": [{"name": "title", "text": "Title", "page": 1}],
+                "evidenceStates": {"invalid": True},
+            })
 
     def test_bilingual_readme_numbers_match_committed_evidence(self) -> None:
         evidence = json.loads((REPOSITORY_ROOT / "evidence" / "comparison.json").read_text(encoding="utf-8"))
@@ -84,6 +93,17 @@ class EvidenceValidationTests(unittest.TestCase):
             readme = (REPOSITORY_ROOT / readme_name).read_text(encoding="utf-8")
             for claim in expected_claims:
                 self.assertIn(claim, readme, f"{readme_name} is missing evidence value: {claim}")
+
+    def test_bilingual_readme_records_renderer_led_page_flow(self) -> None:
+        evidence = json.loads((REPOSITORY_ROOT / "evidence" / "page-flow-comparison.json").read_text(encoding="utf-8"))
+        expected_page_count = f'{evidence["pageCount"]["web"]} / {evidence["pageCount"]["word"]}'
+        self.assertEqual(evidence["states"]["explicitPageBreak"], "NOT_PRESENT")
+        self.assertEqual(evidence["states"]["microsoftWordRendered"], "PASS")
+        self.assertFalse(evidence["pageCount"]["match"])
+        for readme_name in ("README.md", "README.en.md"):
+            readme = (REPOSITORY_ROOT / readme_name).read_text(encoding="utf-8")
+            self.assertIn(expected_page_count, readme)
+            self.assertIn("page-flow-comparison.json", readme)
 
 
 if __name__ == "__main__":

@@ -31,6 +31,9 @@ function renderBlock(block: Block, document: ResolvedDocument): string {
   }
 }
 
+const renderBlocks = (document: ResolvedDocument) =>
+  document.blocks.map((block) => renderBlock(block, document)).join("\n");
+
 export function renderWeb(document: ResolvedDocument): string {
   const pages: Block[][] = [[]];
   for (const block of document.blocks) {
@@ -56,4 +59,23 @@ th{background:#${document.styles.tableHeaderFill};font-weight:700}
 @page{size:A4 portrait;margin:0}
 @media print{html,body{display:block;background:white;padding:0}article{break-after:page}article:last-child{break-after:auto}}
 </style></head><body>${articles}</body></html>`;
+}
+
+export function renderWebFlow(document: ResolvedDocument): string {
+  if (document.blocks.some((block) => block.type === "pageBreak")) {
+    throw new Error("renderWebFlow accepts only renderer-led documents without explicit page breaks");
+  }
+  const margin = document.page.margins;
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(document.title)}</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:white;color:#20262d}
+body{font-family:'${cssString(document.styles.body.fontFamily)}',sans-serif;font-size:${document.styles.body.fontSize.value}pt;line-height:${document.styles.body.lineHeight.value}pt}
+h1:first-child,h2:first-child{margin-top:0!important}h1,h2{break-after:avoid}
+ul{padding-left:6.35mm}li{padding-left:1.5mm;margin-bottom:${document.styles.body.spacingAfter.value}pt}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:0!important}
+thead{display:table-header-group}tr{break-inside:avoid}th,td{padding:1.1mm 2.1mm;border:.3mm solid #b8c2cc;text-align:left;vertical-align:middle}
+th{background:#${document.styles.tableHeaderFill};font-weight:700}
+@page{size:${document.page.width.value}mm ${document.page.height.value}mm;margin:${margin.top.value}mm ${margin.right.value}mm ${margin.bottom.value}mm ${margin.left.value}mm}
+</style></head><body>${renderBlocks(document)}</body></html>`;
 }

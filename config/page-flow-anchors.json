@@ -1,0 +1,23 @@
+{
+  "fixture": "page-flow",
+  "scope": "One independent A4 table-flow fixture without an explicit page break",
+  "anchors": [
+    { "name": "flowTitle", "page": 1, "text": "Renderer-led Page Flow Reference" },
+    { "name": "flowIntroduction", "page": 1, "text": "This fixture has no explicit page break" },
+    { "name": "firstRow", "page": 1, "text": "Independent renderer-led table flow checkpoint 01" }
+  ],
+  "requiredText": [
+    "Independent renderer-led table flow checkpoint 63",
+    "Final independent flow marker remains present"
+  ],
+  "evidenceStates": {
+    "explicitPageBreak": "NOT_PRESENT",
+    "automaticPagination": "MEASURED_PER_RENDERER"
+  },
+  "limitations": [
+    "The observed page count applies only to this fixture and the recorded renderer versions.",
+    "This fixture measures renderer-led flow; it does not implement or prove shared pagination.",
+    "Browser and Word PDF outputs are evidence; neither PDF is the source representation.",
+    "No pixel-perfect or cross-version Word fidelity claim is made."
+  ]
+}

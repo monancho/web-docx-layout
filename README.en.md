@@ -63,6 +63,7 @@ PDF is derivative renderer evidence, not the source document representation.
 - [Layout comparison](tools/compare-layout.py): PDF page geometry and fixture-configured text-anchor coordinates
 - [Structural tests](src/layout.test.ts): OOXML page size, margins, exact spacing, fonts, numbering, table geometry, and page breaks
 - [DOCX package reproducibility fixture](src/docx-package-reproducibility.ts): isolates variable ZIP/core timestamps and external-hyperlink relationship IDs, then verifies bounded canonicalization produces stable bytes
+- [Renderer-led page-flow fixture](src/page-flow-fixture.ts): removes explicit page breaks and records independently produced Edge/Word pagination without pretending to provide a shared pagination engine
 
 DOCX-specific twips, half-points, and DXA values remain inside the DOCX adapter.
 
@@ -75,6 +76,7 @@ The committed bilingual A4 fixture was rendered with Microsoft Edge 151 and Micr
 | DOCX generated | PASS |
 | Microsoft Word rendered | PASS |
 | Web / Word pages | 2 / 2 |
+| Web / Word automatic-flow pages | 3 / 2 |
 | Maximum page-width delta | 0.24 pt |
 | Maximum page-height delta | 0.12 pt |
 | Maximum anchor X delta | 0.48 pt |
@@ -83,6 +85,8 @@ The committed bilingual A4 fixture was rendered with Microsoft Edge 151 and Micr
 | Pixel-perfect equality | Not claimed |
 
 These measurements cover one controlled fixture. They are not a universal fidelity benchmark for arbitrary Word documents or Word versions.
+
+The separate automatic-flow fixture contains no explicit page break. With the committed 63-row table, Edge 151 produced 3 pages while native Microsoft Word 16.0 produced 2 pages; the final marker remained present in both outputs. Renderer provenance, hashes, content checks, and measurements are in [`evidence/page-flow-comparison.json`](evidence/page-flow-comparison.json). This is fixture- and version-scoped evidence that shared physical inputs do not by themselves guarantee shared pagination.
 
 ## Rendered result
 
@@ -102,6 +106,7 @@ These measurements cover one controlled fixture. They are not a universal fideli
 - Browser and Word must not interpret the same relative line-height independently; resolve it once to an absolute point value.
 - A quoting bug inside an HTML `style` attribute caused Edge to use default font sizes and produced an intermediate maximum Y delta of `87.91 pt`. Inspecting actual PDF span sizes identified the defect, and a regression test now protects the fix.
 - Closing a Word document is not sufficient COM hygiene. The automation identifies its WINWORD process and checks for a residual process after cleanup.
+- Automatic page flow remains renderer-owned: a no-break fixture generated from one resolved physical state produced different Edge and Word page counts while preserving required content.
 
 See [`docs/ENGINEERING_NOTES.md`](docs/ENGINEERING_NOTES.md) for the Problem → Cause → Solution → Verification record.
 
@@ -141,7 +146,7 @@ This repository is not:
 - an automatic pagination engine; or
 - a universal Microsoft Word fidelity benchmark.
 
-Its scope is reproducible physical-layout mapping and comparison across Web, DOCX, Microsoft Word, and OOXML. Matching page counts alone do not prove that an explicit page break survived; the OOXML structure is tested separately.
+Its scope is reproducible physical-layout mapping and comparison across Web, DOCX, Microsoft Word, and OOXML. It measures automatic pagination divergence but does not implement a pagination engine. Matching page counts alone do not prove that an explicit page break survived; the OOXML structure is tested separately.
 
 See [`docs/DECISIONS.md`](docs/DECISIONS.md) for technical decisions and [`docs/TECHNICAL_ASSET_POLICY.md`](docs/TECHNICAL_ASSET_POLICY.md) for the standing policy used to separate reusable engineering assets from Product work.
 

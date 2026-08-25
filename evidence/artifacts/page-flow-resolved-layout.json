@@ -1,0 +1,381 @@
+{
+  "title": "Renderer-led Page Flow Reference",
+  "page": {
+    "width": {
+      "value": 210,
+      "unit": "mm"
+    },
+    "height": {
+      "value": 297,
+      "unit": "mm"
+    },
+    "margins": {
+      "top": {
+        "value": 25.4,
+        "unit": "mm"
+      },
+      "right": {
+        "value": 25.4,
+        "unit": "mm"
+      },
+      "bottom": {
+        "value": 25.4,
+        "unit": "mm"
+      },
+      "left": {
+        "value": 25.4,
+        "unit": "mm"
+      }
+    }
+  },
+  "styles": {
+    "body": {
+      "fontFamily": "Arial",
+      "fontSize": {
+        "value": 11,
+        "unit": "pt"
+      },
+      "lineHeight": {
+        "value": 13.2,
+        "unit": "pt"
+      },
+      "spacingBefore": {
+        "value": 0,
+        "unit": "pt"
+      },
+      "spacingAfter": {
+        "value": 8,
+        "unit": "pt"
+      },
+      "color": "20262D",
+      "bold": false
+    },
+    "heading1": {
+      "fontFamily": "Arial",
+      "fontSize": {
+        "value": 17.82,
+        "unit": "pt"
+      },
+      "lineHeight": {
+        "value": 21.384,
+        "unit": "pt"
+      },
+      "spacingBefore": {
+        "value": 0,
+        "unit": "pt"
+      },
+      "spacingAfter": {
+        "value": 9,
+        "unit": "pt"
+      },
+      "color": "245EA8",
+      "bold": true
+    },
+    "heading2": {
+      "fontFamily": "Arial",
+      "fontSize": {
+        "value": 14.08,
+        "unit": "pt"
+      },
+      "lineHeight": {
+        "value": 16.896,
+        "unit": "pt"
+      },
+      "spacingBefore": {
+        "value": 14,
+        "unit": "pt"
+      },
+      "spacingAfter": {
+        "value": 7,
+        "unit": "pt"
+      },
+      "color": "245EA8",
+      "bold": true
+    },
+    "tableHeaderFill": "E8EEF5"
+  },
+  "blocks": [
+    {
+      "id": "flow-title",
+      "type": "heading",
+      "level": 1,
+      "text": "Renderer-led Page Flow Reference"
+    },
+    {
+      "id": "flow-introduction",
+      "type": "paragraph",
+      "text": "This fixture has no explicit page break. Microsoft Edge and Microsoft Word paginate the same resolved physical state independently."
+    },
+    {
+      "id": "flow-table",
+      "type": "table",
+      "columns": [
+        "Row",
+        "Independent evidence text"
+      ],
+      "columnFractions": [
+        0.18,
+        0.82
+      ],
+      "rows": [
+        [
+          "01",
+          "Independent renderer-led table flow checkpoint 01"
+        ],
+        [
+          "02",
+          "Independent renderer-led table flow checkpoint 02"
+        ],
+        [
+          "03",
+          "Independent renderer-led table flow checkpoint 03"
+        ],
+        [
+          "04",
+          "Independent renderer-led table flow checkpoint 04"
+        ],
+        [
+          "05",
+          "Independent renderer-led table flow checkpoint 05"
+        ],
+        [
+          "06",
+          "Independent renderer-led table flow checkpoint 06"
+        ],
+        [
+          "07",
+          "Independent renderer-led table flow checkpoint 07"
+        ],
+        [
+          "08",
+          "Independent renderer-led table flow checkpoint 08"
+        ],
+        [
+          "09",
+          "Independent renderer-led table flow checkpoint 09"
+        ],
+        [
+          "10",
+          "Independent renderer-led table flow checkpoint 10"
+        ],
+        [
+          "11",
+          "Independent renderer-led table flow checkpoint 11"
+        ],
+        [
+          "12",
+          "Independent renderer-led table flow checkpoint 12"
+        ],
+        [
+          "13",
+          "Independent renderer-led table flow checkpoint 13"
+        ],
+        [
+          "14",
+          "Independent renderer-led table flow checkpoint 14"
+        ],
+        [
+          "15",
+          "Independent renderer-led table flow checkpoint 15"
+        ],
+        [
+          "16",
+          "Independent renderer-led table flow checkpoint 16"
+        ],
+        [
+          "17",
+          "Independent renderer-led table flow checkpoint 17"
+        ],
+        [
+          "18",
+          "Independent renderer-led table flow checkpoint 18"
+        ],
+        [
+          "19",
+          "Independent renderer-led table flow checkpoint 19"
+        ],
+        [
+          "20",
+          "Independent renderer-led table flow checkpoint 20"
+        ],
+        [
+          "21",
+          "Independent renderer-led table flow checkpoint 21"
+        ],
+        [
+          "22",
+          "Independent renderer-led table flow checkpoint 22"
+        ],
+        [
+          "23",
+          "Independent renderer-led table flow checkpoint 23"
+        ],
+        [
+          "24",
+          "Independent renderer-led table flow checkpoint 24"
+        ],
+        [
+          "25",
+          "Independent renderer-led table flow checkpoint 25"
+        ],
+        [
+          "26",
+          "Independent renderer-led table flow checkpoint 26"
+        ],
+        [
+          "27",
+          "Independent renderer-led table flow checkpoint 27"
+        ],
+        [
+          "28",
+          "Independent renderer-led table flow checkpoint 28"
+        ],
+        [
+          "29",
+          "Independent renderer-led table flow checkpoint 29"
+        ],
+        [
+          "30",
+          "Independent renderer-led table flow checkpoint 30"
+        ],
+        [
+          "31",
+          "Independent renderer-led table flow checkpoint 31"
+        ],
+        [
+          "32",
+          "Independent renderer-led table flow checkpoint 32"
+        ],
+        [
+          "33",
+          "Independent renderer-led table flow checkpoint 33"
+        ],
+        [
+          "34",
+          "Independent renderer-led table flow checkpoint 34"
+        ],
+        [
+          "35",
+          "Independent renderer-led table flow checkpoint 35"
+        ],
+        [
+          "36",
+          "Independent renderer-led table flow checkpoint 36"
+        ],
+        [
+          "37",
+          "Independent renderer-led table flow checkpoint 37"
+        ],
+        [
+          "38",
+          "Independent renderer-led table flow checkpoint 38"
+        ],
+        [
+          "39",
+          "Independent renderer-led table flow checkpoint 39"
+        ],
+        [
+          "40",
+          "Independent renderer-led table flow checkpoint 40"
+        ],
+        [
+          "41",
+          "Independent renderer-led table flow checkpoint 41"
+        ],
+        [
+          "42",
+          "Independent renderer-led table flow checkpoint 42"
+        ],
+        [
+          "43",
+          "Independent renderer-led table flow checkpoint 43"
+        ],
+        [
+          "44",
+          "Independent renderer-led table flow checkpoint 44"
+        ],
+        [
+          "45",
+          "Independent renderer-led table flow checkpoint 45"
+        ],
+        [
+          "46",
+          "Independent renderer-led table flow checkpoint 46"
+        ],
+        [
+          "47",
+          "Independent renderer-led table flow checkpoint 47"
+        ],
+        [
+          "48",
+          "Independent renderer-led table flow checkpoint 48"
+        ],
+        [
+          "49",
+          "Independent renderer-led table flow checkpoint 49"
+        ],
+        [
+          "50",
+          "Independent renderer-led table flow checkpoint 50"
+        ],
+        [
+          "51",
+          "Independent renderer-led table flow checkpoint 51"
+        ],
+        [
+          "52",
+          "Independent renderer-led table flow checkpoint 52"
+        ],
+        [
+          "53",
+          "Independent renderer-led table flow checkpoint 53"
+        ],
+        [
+          "54",
+          "Independent renderer-led table flow checkpoint 54"
+        ],
+        [
+          "55",
+          "Independent renderer-led table flow checkpoint 55"
+        ],
+        [
+          "56",
+          "Independent renderer-led table flow checkpoint 56"
+        ],
+        [
+          "57",
+          "Independent renderer-led table flow checkpoint 57"
+        ],
+        [
+          "58",
+          "Independent renderer-led table flow checkpoint 58"
+        ],
+        [
+          "59",
+          "Independent renderer-led table flow checkpoint 59"
+        ],
+        [
+          "60",
+          "Independent renderer-led table flow checkpoint 60"
+        ],
+        [
+          "61",
+          "Independent renderer-led table flow checkpoint 61"
+        ],
+        [
+          "62",
+          "Independent renderer-led table flow checkpoint 62"
+        ],
+        [
+          "63",
+          "Independent renderer-led table flow checkpoint 63"
+        ]
+      ]
+    },
+    {
+      "id": "flow-final-marker",
+      "type": "paragraph",
+      "text": "Final independent flow marker remains present after the table."
+    }
+  ]
+}
