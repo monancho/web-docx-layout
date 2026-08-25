@@ -6,6 +6,7 @@ import { referenceFixture } from "./fixture.js";
 import { renderDocx } from "./render-docx.js";
 import { renderWeb } from "./render-web.js";
 import { resolveLayout } from "./resolve.js";
+import { canonicalizeDocxPackaging, generateHyperlinkFixture } from "./docx-package-reproducibility.js";
 
 test("relative line height resolves once to a format-neutral physical value", () => {
   const resolved = resolveLayout(referenceFixture);
@@ -47,4 +48,17 @@ test("fixture-specific anchors live in configuration, not the comparison engine"
   const config = await readFile(new URL("../config/anchors.json", import.meta.url), "utf8");
   assert.doesNotMatch(engine, /Second page checkpoint|15\.225 pt exact/);
   assert.match(config, /Second page checkpoint/);
+});
+
+test("DOCX packaging canonicalization makes repeated hyperlink fixtures byte-identical", async () => {
+  const first = await generateHyperlinkFixture();
+  const second = await generateHyperlinkFixture();
+  assert.notDeepEqual(first, second, "docx 9.7.1 emits variable package bytes for identical input");
+  const [canonicalFirst, canonicalSecond] = await Promise.all([canonicalizeDocxPackaging(first), canonicalizeDocxPackaging(second)]);
+  assert.deepEqual(canonicalFirst, canonicalSecond);
+  const zip = await JSZip.loadAsync(canonicalFirst);
+  const relationships = await zip.file("word/_rels/document.xml.rels")?.async("string");
+  const document = await zip.file("word/document.xml")?.async("string");
+  assert.match(relationships ?? "", /Id="rIdCanonicalExternal1"[^>]*Target="https:\/\/example\.com\/layout"/);
+  assert.match(document ?? "", /r:id="rIdCanonicalExternal1"/);
 });

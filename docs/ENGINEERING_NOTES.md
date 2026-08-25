@@ -78,6 +78,21 @@ HTML은 `style="..."` 속성을 사용하면서 font-family 값에도 escape되�
 
 회귀 테스트는 안전한 style 문자열이 생성되고 깨진 `style="font-family:"` 형태가 없는지 검사합니다. 수정 후 동일 fixture의 최대 vertical anchor 차이는 `0.92 pt`로 줄었습니다.
 
+## 5. Deterministic DOCX package byte와 packaging canonicalization
+
+`docx` 9.7.1은 같은 문서에서 서로 다른 byte를 생성할 수 있습니다. 외부 hyperlink
+하나만 포함한 독립 fixture에서 ZIP entry timestamp, `docProps/core.xml`의 created/
+modified timestamp, 그리고 `word/document.xml`이 참조하는 무작위 hyperlink
+relationship ID라는 세 가지 packaging-only 원인을 재현했습니다. 내용과 layout
+intent는 변하지 않았습니다.
+
+Regression fixture는 이 값들만 제한적으로 canonicalize합니다. ZIP/core에는 고정
+timestamp를 사용하고, 외부 hyperlink를 target 순으로 정렬한 뒤 deterministic
+relationship ID를 부여하며 relationship part와 대응하는 모든 `r:id` 참조를 함께
+갱신합니다. 두 fresh package가 byte-identical인지 검증합니다. 이 방식은 artifact
+hashing에는 적합하지만 semantic, geometry, renderer 차이를 숨기는 데 사용하면 안
+됩니다. Native Word rendering은 계속 별도 fidelity check입니다.
+
 ## 측정이 증명하지 않는 것
 
 Anchor 비교는 PDF text block의 좌상단 x/y 좌표와 page geometry를 비교합니다. 주요 조판 drift를 찾는 regression evidence이지 pixel diff, glyph-level equivalence, 자동 pagination 증명, 임의 DOCX 호환성 인증은 아닙니다. Microsoft Word 16.0 결과와 reference renderer 결과도 별도 상태로 취급합니다.

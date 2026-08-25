@@ -62,6 +62,7 @@ PDF is derivative renderer evidence, not the source document representation.
 - [Word automation](tools/render-word.ps1): COM `ExportAsFixedFormat`, owned-process identification, and document/COM/process cleanup
 - [Layout comparison](tools/compare-layout.py): PDF page geometry and fixture-configured text-anchor coordinates
 - [Structural tests](src/layout.test.ts): OOXML page size, margins, exact spacing, fonts, numbering, table geometry, and page breaks
+- [DOCX package reproducibility fixture](src/docx-package-reproducibility.ts): isolates variable ZIP/core timestamps and external-hyperlink relationship IDs, then verifies bounded canonicalization produces stable bytes
 
 DOCX-specific twips, half-points, and DXA values remain inside the DOCX adapter.
 

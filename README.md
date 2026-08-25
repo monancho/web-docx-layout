@@ -62,6 +62,7 @@ PDF는 source of truth가 아니라 렌더러 결과를 측정하기 위한 파�
 - [Word 자동화](tools/render-word.ps1): COM `ExportAsFixedFormat`, 생성 프로세스 식별, 문서/COM/process 정리
 - [Layout 비교](tools/compare-layout.py): PDF page geometry와 [fixture별 anchor 설정](config/anchors.json)을 이용한 x/y 좌표 차이 산출
 - [구조 테스트](src/layout.test.ts): OOXML page size·margin·line spacing·font·numbering·table·page break 검사
+- [DOCX package 재현성 fixture](src/docx-package-reproducibility.ts): 가변 ZIP/core timestamp와 외부 hyperlink relationship ID를 격리하고 제한된 canonicalization의 byte 안정성을 검증
 
 DOCX 전용 twip, half-point, DXA 변환은 공통 모델이 아니라 DOCX adapter 내부에만 존재합니다.
 
