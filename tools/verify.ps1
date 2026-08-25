@@ -14,6 +14,8 @@ try {
   Assert-ExternalSuccess "typecheck"
   npm test
   Assert-ExternalSuccess "tests"
+  npm run test:python
+  Assert-ExternalSuccess "Python tests"
   npm run generate
   Assert-ExternalSuccess "generation"
   powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-web.ps1 `

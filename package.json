@@ -8,6 +8,7 @@
   "scripts": {
     "generate": "tsx src/generate.ts evidence/artifacts",
     "test": "tsx --test src/layout.test.ts",
+    "test:python": "python -m unittest discover -s tools -p \"test_*.py\"",
     "typecheck": "tsc --noEmit",
     "verify": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify.ps1"
   },
