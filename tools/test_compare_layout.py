@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 import unittest
 import zipfile
@@ -8,6 +9,7 @@ from pathlib import Path
 
 
 MODULE_PATH = Path(__file__).with_name("compare-layout.py")
+REPOSITORY_ROOT = MODULE_PATH.parent.parent
 SPEC = importlib.util.spec_from_file_location("compare_layout", MODULE_PATH)
 assert SPEC and SPEC.loader
 compare_layout = importlib.util.module_from_spec(SPEC)
@@ -66,6 +68,22 @@ class EvidenceValidationTests(unittest.TestCase):
                 {"name": "title", "text": "One", "page": 1},
                 {"name": "title", "text": "Two", "page": 1},
             ]})
+
+    def test_bilingual_readme_numbers_match_committed_evidence(self) -> None:
+        evidence = json.loads((REPOSITORY_ROOT / "evidence" / "comparison.json").read_text(encoding="utf-8"))
+        expected_claims = (
+            f'{evidence["pageCount"]["web"]} / {evidence["pageCount"]["word"]}',
+            f'{evidence["pageGeometry"]["maxWidthDeltaPt"]:.2f} pt',
+            f'{evidence["pageGeometry"]["maxHeightDeltaPt"]:.2f} pt',
+            f'{evidence["anchorComparison"]["maxAbsoluteDeltaPt"]["x"]:.2f} pt',
+            f'{evidence["anchorComparison"]["maxAbsoluteDeltaPt"]["y"]:.2f} pt',
+        )
+        self.assertEqual(evidence["states"]["docxGenerated"], "PASS")
+        self.assertEqual(evidence["states"]["microsoftWordRendered"], "PASS")
+        for readme_name in ("README.md", "README.en.md"):
+            readme = (REPOSITORY_ROOT / readme_name).read_text(encoding="utf-8")
+            for claim in expected_claims:
+                self.assertIn(claim, readme, f"{readme_name} is missing evidence value: {claim}")
 
 
 if __name__ == "__main__":
