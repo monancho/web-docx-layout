@@ -1,40 +1,25 @@
-# Technical decisions
+# Technical Decisions
 
-## 1. Extract knowledge, not the application
+## 1. 공통 모델은 format-neutral 단위만 사용한다
 
-The source experiment was inspected at commit `a475cb2ff006ddf0b218864a4b1c3334b5e6a292`. Its Next.js UI, URL persistence, API routes, inspector, and product-specific repository were routine application concerns and were not copied.
+공통 document/layout model은 millimetre와 point 같은 물리 개념을 표현합니다. twip, DXA, half-point처럼 특정 파일 format에만 의미가 있는 단위는 public/domain representation에 노출하지 않습니다.
 
-Preserved knowledge:
+## 2. 상대 스타일은 렌더링 전에 한 번만 해석한다
 
-- common millimetre/point values with adapter-owned OOXML conversion;
-- one-time resolution of relative line height into exact points;
-- A4 page/margin mapping, exact paragraph spacing, fixed table sizing, real numbering, explicit page breaks, and East Asian font attributes;
-- Microsoft Word COM `ExportAsFixedFormat` with deterministic cleanup;
-- PDF page/text-block measurement and evidence-state distinctions.
+사용자 입력 경계에서는 `1.45` 같은 상대 line-height를 허용할 수 있습니다. 그러나 Browser와 Word가 이를 독립적으로 해석하지 않도록 공통 resolver가 절대 point 값으로 확정합니다. 모든 adapter는 같은 resolved physical state를 소비합니다.
 
-Refactored knowledge:
+## 3. DOCX adapter가 OOXML 단위를 소유한다
 
-- the shared model was reduced to only the blocks needed by the fixture;
-- anchor strings moved out of the Python engine into `config/anchors.json`;
-- Word automation identifies and cleans up only the WINWORD process it created;
-- comparison no longer claims that two pages prove a forced page break.
+mm → twip, pt → half-point/twip 변환과 반올림은 DOCX adapter의 책임입니다. A4 section geometry, margin, paragraph spacing, fixed table grid, numbering indent도 이 경계에서 OOXML 값으로 바뀝니다. 다른 renderer는 이 변환 규칙에 의존하지 않습니다.
 
-## 2. One physical resolver
+## 4. Microsoft Word를 native verification renderer로 사용한다
 
-Relative style input is allowed at the boundary. The resolver turns it into format-neutral physical values before adapters run. For the fixture, `10.5 pt × 1.45` becomes `15.225 pt`. CSS receives `15.225pt`; DOCX receives the adapter conversion to exact twentieths of a point.
+OOXML package 생성과 Microsoft Word 렌더링은 별개의 사실입니다. Windows에서 Word COM `ExportAsFixedFormat`이 DOCX를 열고 PDF를 생성했으며 renderer metadata와 clean process termination이 확인돼야 `Microsoft Word rendered` 상태가 성립합니다. 다른 renderer의 성공을 Word 검증으로 표현하지 않습니다.
 
-## 3. Renderer terminology
+## 5. PDF는 source truth가 아니라 파생 증거다
 
-- A ZIP/OOXML file emitted by the adapter means **DOCX generated**.
-- Word COM successfully exporting the file means **Microsoft Word rendered** for the recorded Word version.
-- A different declared renderer would be **reference renderer passed**, but none is run here.
+Web HTML과 DOCX는 하나의 resolved model에서 생성됩니다. Edge PDF와 Word PDF는 각 renderer 결과를 측정하고 공유하기 위한 derivative artifact입니다. PDF를 다시 DOCX로 조립하거나 PDF를 canonical model로 취급하지 않습니다.
 
-No one state implies another. PDF is derivative evidence, not source truth.
+## 6. Anchor 비교의 증명 범위를 제한한다
 
-## 4. Named document-style override
-
-The document verification workflow's `standard_business_brief` discipline is used for explicit style encoding and structural audit. This technical fixture has a named override: A4 portrait, 20 mm margins, Malgun Gothic 10.5 pt, 1.45 resolved exact line height, compact headings, 720/360 twip list indentation inside the DOCX adapter, and a full usable-width fixed table. These values are fixture requirements, not a reusable brand system.
-
-## 5. What measurement means
-
-The comparator locates configured text in PDF text blocks and reports the block's top-left point coordinate. This is useful regression evidence for page geometry and major layout drift, not a pixel-diff or typographic equivalence proof. The semantic break is verified independently in OOXML tests.
+비교기는 fixture configuration에 선언된 text anchor의 PDF 좌표와 page geometry를 측정합니다. 이는 선택한 fixture의 regression signal을 제공합니다. Pixel-perfect equality, 임의 문서 fidelity, 모든 줄의 동일성은 증명하지 않습니다. 출력 페이지 수가 같다는 사실도 explicit page break 보존의 충분한 증거가 아니므로 OOXML 구조를 별도로 검사합니다.

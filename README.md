@@ -1,73 +1,146 @@
-# web-docx-layout
+한국어 | [English](README.en.md)
 
-Generate a Web page and a DOCX from one resolved physical layout, render the DOCX with actual Microsoft Word, and measure where configured text anchors land.
+# Web DOCX Layout
+
+하나의 문서·레이아웃 상태를 물리 단위로 해석해 Web과 DOCX를 생성하고, DOCX를 실제 Microsoft Word로 렌더링합니다. Web과 Word의 PDF에서 같은 텍스트 위치를 측정해 조판 차이를 JSON 증거로 남기는 소규모 기술 레퍼런스입니다.
+
+## 왜 만들었나
+
+브라우저와 Microsoft Word에 겉보기에 같은 스타일 값을 전달해도 실제 조판은 같지 않을 수 있습니다. 대표적으로 `line-height: 1.45` 같은 상대값은 두 렌더러가 서로 다른 의미로 해석할 수 있습니다.
+
+이 구현은 상대값을 각 렌더러에 넘기지 않습니다. 공통 Resolver가 먼저 `10.5 pt × 1.45 = 15.225 pt`라는 절대 물리값을 만들고 Web과 DOCX adapter가 그 값을 함께 사용합니다.
 
 ```text
-relative style input
-        ↓
-deterministic physical resolver (mm / pt)
-        ↓
-   Web adapter ───────────────→ Edge PDF ─┐
-   DOCX adapter → Microsoft Word → PDF ───┴→ anchor-delta JSON
+상대 스타일 입력
+      ↓
+공통 Layout Resolver
+      ↓
+절대 물리값 (mm / pt)
+      ↓
+   Web / DOCX
 ```
 
-The key finding is deliberately small: a relative line height such as `1.45` should not be handed independently to Browser and Word. This reference resolves it once (`10.5 pt × 1.45 = 15.225 pt`) and gives both adapters that physical value. DOCX-only units stay inside the DOCX adapter.
+## 어떻게 동작하나
 
-## What was verified
+```text
+Shared Document / Layout State
+              │
+              ↓
+      Physical Layout Resolver
+              │
+      ┌───────┴────────┐
+      │                │
+      ↓                ↓
+ Web Renderer      DOCX Renderer
+      │                │
+      ↓                ↓
+ Edge → PDF           DOCX
+                       │
+                       ↓
+                Microsoft Word
+                       │
+                       ↓
+                      PDF
+      │                │
+      └───────┬────────┘
+              ↓
+       Layout Comparison
+              ↓
+       Structured Evidence
+```
 
-The committed bilingual fixture covers A4 geometry, 20 mm margins, headings, paragraphs, a real bullet numbering definition, a fixed-width table, East Asian font mapping, and an explicit semantic page break.
+PDF는 source of truth가 아니라 렌더러 결과를 측정하기 위한 파생 증거입니다.
 
-| Evidence | Result |
+## 핵심 기술
+
+- [공통 모델](src/model.ts): OOXML 단위를 노출하지 않는 `mm` / `pt` 기반 표현
+- [물리값 Resolver](src/resolve.ts): 상대 line-height를 adapter 실행 전에 절대 point 값으로 확정
+- [DOCX adapter](src/render-docx.ts): mm → twip, pt → half-point/twip 변환, exact line spacing, East Asian font mapping
+- A4 page geometry, 20 mm margins, 실제 Word numbering, 고정 폭 table, 명시적 page break
+- [Word 자동화](tools/render-word.ps1): COM `ExportAsFixedFormat`, 생성 프로세스 식별, 문서/COM/process 정리
+- [Layout 비교](tools/compare-layout.py): PDF page geometry와 [fixture별 anchor 설정](config/anchors.json)을 이용한 x/y 좌표 차이 산출
+- [구조 테스트](src/layout.test.ts): OOXML page size·margin·line spacing·font·numbering·table·page break 검사
+
+DOCX 전용 twip, half-point, DXA 변환은 공통 모델이 아니라 DOCX adapter 내부에만 존재합니다.
+
+## 실제 검증 결과
+
+커밋된 한영 혼합 A4 fixture를 Microsoft Edge 151과 Microsoft Word 16.0으로 렌더링한 결과입니다. 원본 측정값과 파일 hash는 [`evidence/comparison.json`](evidence/comparison.json)에 있습니다.
+
+| 검증 항목 | 결과 |
 |---|---:|
-| DOCX generated | PASS |
-| Rendered by Microsoft Word | PASS |
-| Web / Word page count | 2 / 2 |
-| Maximum page-size delta | 0.24 pt width / 0.12 pt height |
-| Maximum configured-anchor delta | 0.48 pt horizontal / 0.92 pt vertical |
-| Explicit page-break instruction | OOXML structure test, not inferred from page count |
-| Pixel-perfect equality | Not claimed |
+| DOCX 생성 | PASS |
+| Microsoft Word 렌더링 | PASS |
+| Web / Word 페이지 수 | 2 / 2 |
+| 최대 page width 차이 | 0.24 pt |
+| 최대 page height 차이 | 0.12 pt |
+| 최대 anchor X 차이 | 0.48 pt |
+| 최대 anchor Y 차이 | 0.92 pt |
+| Reference renderer | NOT RUN |
+| Pixel-perfect equality | 주장하지 않음 |
 
-![Web renderer, page 1](evidence/web-pages/page-1.png)
-![Microsoft Word renderer, page 1](evidence/word-pages/page-1.png)
+이 결과는 하나의 통제된 fixture에만 해당합니다. 임의의 Word 문서나 Word 버전 전체를 대표하는 범용 fidelity benchmark가 아닙니다.
 
-The JSON evidence records renderer versions, PDF page geometry, anchor coordinates and hashes. “DOCX generated”, “Microsoft Word rendered”, and “reference renderer passed” remain separate states.
+## 결과 이미지
 
-## Run it
+<table>
+  <tr>
+    <th align="center">Web — Microsoft Edge</th>
+    <th align="center">DOCX — Microsoft Word</th>
+  </tr>
+  <tr>
+    <td><img src="evidence/web-pages/page-1.png" alt="Microsoft Edge로 렌더링한 Web 첫 페이지"></td>
+    <td><img src="evidence/word-pages/page-1.png" alt="Microsoft Word로 렌더링한 DOCX 첫 페이지"></td>
+  </tr>
+</table>
 
-Prerequisites:
+## 구현하면서 발견한 문제
 
-- Windows with Microsoft Word and Microsoft Edge installed
-- Node.js 20+
-- Python 3 with PyMuPDF (`python -m pip install PyMuPDF`)
+- 상대 line-height를 Browser와 Word가 각각 해석하게 하면 같은 숫자도 다른 물리 간격이 될 수 있었습니다. 절대 point 값으로 한 번만 해석해 해결했습니다.
+- HTML `style` 속성 안의 font-family quoting 오류가 Edge의 기본 font size를 적용시켜 최대 Y 차이를 `87.91 pt`까지 키웠습니다. PDF span의 실제 font size를 조사해 원인을 찾고 회귀 테스트를 추가했습니다.
+- Word COM 자동화는 문서 close만으로 충분하지 않습니다. 이 스크립트는 자신이 생성한 WINWORD PID를 식별하고 종료 후 잔류 프로세스를 검사합니다.
+
+문제 → 원인 → 해결 → 검증 과정은 [`docs/ENGINEERING_NOTES.md`](docs/ENGINEERING_NOTES.md)에 정리했습니다.
+
+## 실행 방법
+
+### 구조 검증과 로컬 생성
+
+Microsoft Word 없이 실행할 수 있습니다.
 
 ```powershell
-npm install
-npm run verify
-```
-
-To generate only the Web HTML, DOCX, and resolved layout:
-
-```powershell
+npm ci
+npm run typecheck
+npm test
 npm run generate
 ```
 
-The comparison engine is fixture-neutral. Text anchors live in [`config/anchors.json`](config/anchors.json), and can be replaced for another fixture.
+구조 CI는 Linux와 Windows에서 위 TypeScript/OOXML 검사와 생성 경로를 검증합니다. 이는 native Word verification을 의미하지 않습니다.
 
-## Repository map
+### Native Word 검증
 
-- `src/model.ts` — minimal format-neutral input and resolved model
-- `src/resolve.ts` — relative intent to physical values
-- `src/render-web.ts` — standalone printable HTML
-- `src/render-docx.ts` — OOXML unit conversion and DOCX construction
-- `tools/render-word.ps1` — isolated Word COM export with owned-process cleanup
-- `tools/compare-layout.py` — PDF geometry and configured-anchor comparison
-- `evidence/` — committed renderer output and structured measurements
+```powershell
+python -m pip install -r requirements.txt
+npm run verify
+```
 
-## Intentionally out of scope
+전체 검증은 **Windows**, **Microsoft Word**, **Microsoft Edge**, **Python 3**, **PyMuPDF**가 필요합니다. LibreOffice 결과를 Microsoft Word 검증이라고 부르지 않습니다.
 
-This is not an editor, Document Composer product, Office replacement, persistent-document service, Markdown pipeline, or general-purpose fidelity benchmark. It does not test LibreOffice, HWPX, arbitrary CSS, every Word version, every installed font, or every document feature. The committed measurements describe one controlled fixture; two output pages alone do not prove a forced page break.
+다른 fixture를 측정하려면 비교 엔진을 수정하는 대신 [`config/anchors.json`](config/anchors.json)의 anchor를 교체합니다.
 
-See [`docs/DECISIONS.md`](docs/DECISIONS.md) for preservation choices and [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) for the reproducible project record.
+## 지원 범위와 한계
+
+이 저장소는 다음을 만들려는 프로젝트가 아닙니다.
+
+- 문서 editor 또는 Word 대체재
+- DOCX import engine
+- 범용 document conversion platform
+- 자동 pagination engine
+- 모든 Word 문서·버전을 포괄하는 fidelity benchmark
+
+현재 범위는 Web / DOCX / Microsoft Word / OOXML의 물리 조판 매핑과 재현 가능한 비교입니다. 페이지 수가 같다는 사실만으로 명시적 page break 보존을 증명하지 않으며, 해당 동작은 OOXML 구조 테스트로 별도 검증합니다.
+
+기술 결정은 [`docs/DECISIONS.md`](docs/DECISIONS.md), 향후 Product 작업에서 기술 자산을 분리하는 기준은 [`docs/TECHNICAL_ASSET_POLICY.md`](docs/TECHNICAL_ASSET_POLICY.md)를 참고하세요.
 
 ## License
 
