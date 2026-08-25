@@ -1,6 +1,6 @@
 # Goal — focused Web/DOCX layout reference
 
-Status: verification complete; publication pending
+Status: COMPLETE
 
 ## Objective
 
@@ -21,3 +21,7 @@ Publish `monancho/web-docx-layout` as a deliberately small, standalone technical
 - Structured comparison evidence contains renderer identities, hashes, page geometry, anchor positions, deltas, and limitations.
 - The original `monancho/document-composer` repository remains at its baseline HEAD with a clean worktree.
 - GitHub repository is public, has the requested description/license, and only implementation-supported topics.
+
+## Completion
+
+Published at <https://github.com/monancho/web-docx-layout> on the `main` branch. GitHub reports PUBLIC visibility and detects the MIT License. Final measured evidence is committed under `evidence/`.

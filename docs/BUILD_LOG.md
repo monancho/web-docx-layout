@@ -82,3 +82,26 @@ Failed/intermediate output was overwritten and is not presented as final evidenc
 - pixel-perfect equality: NOT CLAIMED
 
 Visual inspection covered all four 144-DPI PNGs. No clipping, overlap, missing glyphs, broken borders, broken table wrapping, or unexpected page was observed. Page 1 content and table geometry, page 2 explicit-break placement, English text, and Korean text were all visible in both render paths.
+
+## Publication
+
+Initial implementation/evidence commit: `46dd2fb`
+
+```powershell
+gh repo create monancho/web-docx-layout --public --source . --remote origin `
+  --description "Compare Web and Microsoft Word layouts generated from the same document model." --push
+gh repo edit monancho/web-docx-layout `
+  --add-topic docx --add-topic microsoft-word --add-topic document-layout `
+  --add-topic document-rendering --add-topic ooxml --add-topic web --add-topic typescript
+```
+
+Observed GitHub state after creation:
+
+- URL: `https://github.com/monancho/web-docx-layout`
+- visibility: PUBLIC
+- default branch: `main`
+- license detected by GitHub: MIT
+- description: requested text exactly
+- topics: `document-layout`, `document-rendering`, `docx`, `microsoft-word`, `ooxml`, `typescript`, `web`
+
+The final publication-record commit was pushed after this section was added.
