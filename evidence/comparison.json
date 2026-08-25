@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T08:58:51.608495+00:00",
+  "generatedAt": "2026-08-25T09:54:14.510662+00:00",
   "fixture": "reference",
   "scope": "One committed bilingual A4 fixture",
   "states": {
@@ -32,15 +32,15 @@
   "files": {
     "docx": {
       "path": "reference.docx",
-      "sha256": "3428a260ad71cb9e4c6997e15411ea5967c51e996ba2e9d49c5d5fc45cf42834"
+      "sha256": "ed935ebf4351ddab1599f1835d050cdb143080b7e311220c167490a83e7d9a29"
     },
     "webPdf": {
       "path": "web.pdf",
-      "sha256": "1ebf4cc0b94b6371ab8290581c52cca53ba813068ca36ed7506498285531e761"
+      "sha256": "14928a5a7f4cd76d6b141135e4d683f37eb50f103f15a180806676b8dc8fb3e7"
     },
     "wordPdf": {
       "path": "word.pdf",
-      "sha256": "21b3d4e87fa5fd4c2080ea171408b3ac30721ebb9525ece4b5830079c4b3e351"
+      "sha256": "af08697454802d6293f43c1dd2f000cd0e5559709a6b22d48d3f42567babc039"
     }
   },
   "pageCount": {
