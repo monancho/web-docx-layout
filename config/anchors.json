@@ -1,0 +1,16 @@
+{
+  "fixture": "reference",
+  "scope": "One committed bilingual A4 fixture",
+  "anchors": [
+    { "name": "title", "page": 1, "text": "Web and Word Layout Reference" },
+    { "name": "lead", "page": 1, "text": "One format-neutral document state" },
+    { "name": "sharedHeading", "page": 1, "text": "Shared physical layout" },
+    { "name": "relativeLineHeight", "page": 1, "text": "Relative line height is resolved once" },
+    { "name": "mappingHeading", "page": 1, "text": "Adapter mapping" },
+    { "name": "tableLineHeight", "page": 1, "text": "15.225 pt exact" },
+    { "name": "pageTwoHeading", "page": 2, "text": "Second page checkpoint" },
+    { "name": "pageTwoBody", "page": 2, "text": "This page begins after an explicit semantic page-break block" },
+    { "name": "scopeHeading", "page": 2, "text": "Measured, not generalized" }
+  ],
+  "requiredText": ["상대적인 줄 높이", "Relative line height", "Microsoft Word fidelity"]
+}

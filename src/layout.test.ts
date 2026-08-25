@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import JSZip from "jszip";
+import { referenceFixture } from "./fixture.js";
+import { renderDocx } from "./render-docx.js";
+import { renderWeb } from "./render-web.js";
+import { resolveLayout } from "./resolve.js";
+
+test("relative line height resolves once to a format-neutral physical value", () => {
+  const resolved = resolveLayout(referenceFixture);
+  assert.equal(resolved.styles.body.lineHeight.unit, "pt");
+  assert.equal(resolved.styles.body.lineHeight.value, 15.225);
+  const representationWithoutContent = JSON.stringify({ page: resolved.page, styles: resolved.styles });
+  assert.doesNotMatch(representationWithoutContent, /twip|half.?point|dxa/i);
+});
+
+test("the Web adapter emits two physical A4 pages from the semantic break", () => {
+  const web = renderWeb(resolveLayout(referenceFixture));
+  assert.match(web, /@page\{size:A4 portrait;margin:0\}/);
+  assert.match(web, /style="font-family:'Malgun Gothic',sans-serif;font-size:17\.01pt/);
+  assert.doesNotMatch(web, /style="font-family:"/);
+  assert.match(web, /line-height:15\.225pt/);
+  assert.equal((web.match(/<article data-page=/g) ?? []).length, 2);
+  assert.match(web, /상대적인 줄 높이/);
+});
+
+test("the DOCX owns exact OOXML units, fonts, numbering, table geometry, and page break", async () => {
+  const zip = await JSZip.loadAsync(await renderDocx(resolveLayout(referenceFixture)));
+  const documentXml = await zip.file("word/document.xml")?.async("string");
+  const stylesXml = await zip.file("word/styles.xml")?.async("string");
+  const numberingXml = await zip.file("word/numbering.xml")?.async("string");
+  assert.ok(documentXml && stylesXml && numberingXml);
+  assert.match(documentXml, /w:type="page"/);
+  assert.match(documentXml, /w:line="305" w:lineRule="exact"/);
+  assert.match(documentXml, /<w:tblLayout w:type="fixed"/);
+  assert.match(documentXml, /<w:tblGrid>/);
+  assert.match(documentXml, /<w:pgSz(?=[^>]*w:w="11905")(?=[^>]*w:h="16837")[^>]*\/>/);
+  assert.match(documentXml, /<w:pgMar(?=[^>]*w:top="1133")(?=[^>]*w:right="1133")(?=[^>]*w:bottom="1133")(?=[^>]*w:left="1133")[^>]*\/>/);
+  assert.match(stylesXml, /w:eastAsia="Malgun Gothic"/);
+  assert.match(numberingXml, /<w:numFmt w:val="bullet"/);
+  assert.match(numberingXml, /<w:ind w:left="720" w:hanging="360"/);
+});
+
+test("fixture-specific anchors live in configuration, not the comparison engine", async () => {
+  const engine = await readFile(new URL("../tools/compare-layout.py", import.meta.url), "utf8");
+  const config = await readFile(new URL("../config/anchors.json", import.meta.url), "utf8");
+  assert.doesNotMatch(engine, /Second page checkpoint|15\.225 pt exact/);
+  assert.match(config, /Second page checkpoint/);
+});

@@ -1,0 +1,274 @@
+{
+  "generatedAt": "2026-08-25T08:58:51.608495+00:00",
+  "fixture": "reference",
+  "scope": "One committed bilingual A4 fixture",
+  "states": {
+    "docxGenerated": "PASS",
+    "microsoftWordRendered": "PASS",
+    "referenceRendererPassed": "NOT_RUN",
+    "pixelPerfectEquality": "NOT_CLAIMED",
+    "explicitPageBreak": "STRUCTURALLY_TESTED_SEPARATELY"
+  },
+  "renderers": {
+    "web": {
+      "renderer": "Microsoft Edge headless print",
+      "version": "151.0.4129.107",
+      "output": "web.pdf"
+    },
+    "nativeDocument": {
+      "renderer": "Microsoft Word",
+      "version": "16.0",
+      "automationProcessIdentified": true,
+      "pageCount": 2,
+      "pageWidthPt": 595.25,
+      "pageHeightPt": 841.85,
+      "marginTopPt": 56.65,
+      "marginRightPt": 56.65,
+      "marginBottomPt": 56.65,
+      "marginLeftPt": 56.65,
+      "output": "word.pdf"
+    }
+  },
+  "files": {
+    "docx": {
+      "path": "reference.docx",
+      "sha256": "3428a260ad71cb9e4c6997e15411ea5967c51e996ba2e9d49c5d5fc45cf42834"
+    },
+    "webPdf": {
+      "path": "web.pdf",
+      "sha256": "1ebf4cc0b94b6371ab8290581c52cca53ba813068ca36ed7506498285531e761"
+    },
+    "wordPdf": {
+      "path": "word.pdf",
+      "sha256": "21b3d4e87fa5fd4c2080ea171408b3ac30721ebb9525ece4b5830079c4b3e351"
+    }
+  },
+  "pageCount": {
+    "web": 2,
+    "word": 2,
+    "match": true
+  },
+  "pageGeometry": {
+    "web": [
+      {
+        "widthPt": 594.96,
+        "heightPt": 841.92
+      },
+      {
+        "widthPt": 594.96,
+        "heightPt": 841.92
+      }
+    ],
+    "word": [
+      {
+        "widthPt": 595.2,
+        "heightPt": 841.8
+      },
+      {
+        "widthPt": 595.2,
+        "heightPt": 841.8
+      }
+    ],
+    "maxWidthDeltaPt": 0.24,
+    "maxHeightDeltaPt": 0.12
+  },
+  "anchorComparison": {
+    "items": [
+      {
+        "name": "title",
+        "page": 1,
+        "query": "Web and Word Layout Reference",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 57.99,
+          "text": "Web and Word Layout Reference |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 57.78,
+          "text": "Web and Word Layout Reference  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": -0.21
+        }
+      },
+      {
+        "name": "lead",
+        "page": 1,
+        "query": "One format-neutral document state",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 90.57,
+          "text": "One format-neutral document state is resolved into physical values before the Web and DOCX | adapters render it. |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 91.01,
+          "text": "One format-neutral document state is resolved into physical values before the Web and DOCX  | adapters render it.  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.44
+        }
+      },
+      {
+        "name": "sharedHeading",
+        "page": 1,
+        "query": "Shared physical layout",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 135.37,
+          "text": "Shared physical layout |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 135.75,
+          "text": "Shared physical layout  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.38
+        }
+      },
+      {
+        "name": "relativeLineHeight",
+        "page": 1,
+        "query": "Relative line height is resolved once",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 161.82,
+          "text": "상대적인 줄 높이는 브라우저와 Word에 따로 해석시키지 않습니다. Relative line height is resolved | once to an exact point value. |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 162.05,
+          "text": "상대적인 줄 높이는 브라우저와 Word에 따로 해석시키지 않습니다. Relative line height is resolved  | once to an exact point value.  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.23
+        }
+      },
+      {
+        "name": "mappingHeading",
+        "page": 1,
+        "query": "Adapter mapping",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 272.62,
+          "text": "Adapter mapping |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 273.54,
+          "text": "Adapter mapping  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.92
+        }
+      },
+      {
+        "name": "tableLineHeight",
+        "page": 1,
+        "query": "15.225 pt exact",
+        "web": {
+          "xPt": 63.38,
+          "yPt": 392.07,
+          "text": "Line height | 15.225 pt exact | CSS line-height / OOXML exact spacing |"
+        },
+        "word": {
+          "xPt": 62.9,
+          "yPt": 391.28,
+          "text": "Line height  | 15.225 pt exact  | CSS line-height / OOXML exact spacing  |"
+        },
+        "deltaPt": {
+          "x": -0.48,
+          "y": -0.79
+        }
+      },
+      {
+        "name": "pageTwoHeading",
+        "page": 2,
+        "query": "Second page checkpoint",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 57.37,
+          "text": "Second page checkpoint |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 57.61,
+          "text": "Second page checkpoint  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.24
+        }
+      },
+      {
+        "name": "pageTwoBody",
+        "page": 2,
+        "query": "This page begins after an explicit semantic page-break block",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 83.82,
+          "text": "This page begins after an explicit semantic page-break block. Two rendered pages alone are not | treated as proof of that instruction; the OOXML structure is tested separately. |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 83.93,
+          "text": "This page begins after an explicit semantic page-break block. Two rendered pages alone are not  | treated as proof of that instruction; the OOXML structure is tested separately.  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.11
+        }
+      },
+      {
+        "name": "scopeHeading",
+        "page": 2,
+        "query": "Measured, not generalized",
+        "web": {
+          "xPt": 56.68,
+          "yPt": 127.87,
+          "text": "Measured, not generalized |"
+        },
+        "word": {
+          "xPt": 56.64,
+          "yPt": 128.55,
+          "text": "Measured, not generalized  |"
+        },
+        "deltaPt": {
+          "x": -0.04,
+          "y": 0.68
+        }
+      }
+    ],
+    "maxAbsoluteDeltaPt": {
+      "x": 0.48,
+      "y": 0.92
+    }
+  },
+  "contentChecks": {
+    "상대적인 줄 높이": {
+      "web": true,
+      "word": true
+    },
+    "Relative line height": {
+      "web": true,
+      "word": true
+    },
+    "Microsoft Word fidelity": {
+      "web": true,
+      "word": true
+    }
+  },
+  "limitations": [
+    "Measurements cover only the committed fixture and configured text anchors.",
+    "Matching page count does not prove that a semantic page-break instruction was preserved.",
+    "Browser and Word PDF outputs are evidence; neither PDF is the source representation.",
+    "No pixel-perfect or cross-version Word fidelity claim is made."
+  ]
+}

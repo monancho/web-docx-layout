@@ -1,0 +1,26 @@
+{
+  "name": "web-docx-layout",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Compare Web and Microsoft Word layouts generated from the same document model.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "tsx src/generate.ts evidence/artifacts",
+    "test": "tsx --test src/layout.test.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify.ps1"
+  },
+  "dependencies": {
+    "docx": "^9.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "jszip": "^3.10.1",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

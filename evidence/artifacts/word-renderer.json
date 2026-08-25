@@ -1,0 +1,13 @@
+﻿{
+    "renderer":  "Microsoft Word",
+    "version":  "16.0",
+    "automationProcessIdentified":  true,
+    "pageCount":  2,
+    "pageWidthPt":  595.25,
+    "pageHeightPt":  841.85,
+    "marginTopPt":  56.65,
+    "marginRightPt":  56.65,
+    "marginBottomPt":  56.65,
+    "marginLeftPt":  56.65,
+    "output":  "word.pdf"
+}
