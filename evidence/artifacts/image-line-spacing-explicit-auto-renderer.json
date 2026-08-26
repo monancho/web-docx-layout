@@ -1,0 +1,13 @@
+﻿{
+    "renderer":  "Microsoft Word",
+    "version":  "16.0",
+    "automationProcessIdentified":  true,
+    "pageCount":  1,
+    "pageWidthPt":  595.25,
+    "pageHeightPt":  841.85,
+    "marginTopPt":  65.15,
+    "marginRightPt":  65.15,
+    "marginBottomPt":  65.15,
+    "marginLeftPt":  65.15,
+    "output":  "image-line-spacing-explicit-auto.pdf"
+}

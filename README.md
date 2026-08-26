@@ -150,6 +150,19 @@ npm run verify
 
 기술 결정은 [`docs/DECISIONS.md`](docs/DECISIONS.md), 향후 Product 작업에서 기술 자산을 분리하는 기준은 [`docs/TECHNICAL_ASSET_POLICY.md`](docs/TECHNICAL_ASSET_POLICY.md)를 참고하세요.
 
+## 인라인 이미지와 정확한 줄 간격
+
+독립 fixture는 40 × 20 mm 진단 PNG를 고정하고 이미지 문단의 줄 간격만 바꿉니다.
+본문 기본 스타일의 `exact` 줄 간격을 상속한 Microsoft Word 16.0 결과는 진단 색상
+영역의 22.51%만 보였지만, 이미지 문단에 `w:line="240" w:lineRule="auto"`를
+명시하자 Edge와 동일하게 83.29%가 보였습니다. 이미지 문단에서 `w:line`을 단순히
+생략해도 기본 스타일의 exact 규칙은 해제되지 않습니다.
+
+fixture, 구조 검사, renderer provenance, PDF hash, 물리 크기와 픽셀 측정은
+[`evidence/image-line-spacing.json`](evidence/image-line-spacing.json)에 있습니다.
+이 결과는 해당 fixture와 Word 16.0에 한정되며 모든 이미지 형식이나 Word 버전을
+보증하지 않습니다.
+
 ## License
 
 MIT © 2026 monancho

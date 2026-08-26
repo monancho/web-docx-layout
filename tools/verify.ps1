@@ -5,6 +5,9 @@ $webPages = Join-Path $root "evidence\web-pages"
 $wordPages = Join-Path $root "evidence\word-pages"
 $flowWebPages = Join-Path $root "evidence\page-flow-web-pages"
 $flowWordPages = Join-Path $root "evidence\page-flow-word-pages"
+$imageWebPages = Join-Path $root "evidence\image-line-spacing-web-pages"
+$imageExactPages = Join-Path $root "evidence\image-line-spacing-exact-pages"
+$imageAutoPages = Join-Path $root "evidence\image-line-spacing-auto-pages"
 
 function Assert-ExternalSuccess([string]$Step) {
   if ($LASTEXITCODE -ne 0) { throw "$Step failed with exit code $LASTEXITCODE" }
@@ -66,6 +69,36 @@ try {
     --web-metadata "$artifacts\page-flow-web-renderer.json" `
     --output evidence/page-flow-comparison.json
   Assert-ExternalSuccess "page-flow comparison"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-web.ps1 `
+    -InputHtml "$artifacts\image-line-spacing.html" `
+    -OutputPdf "$artifacts\image-line-spacing-web.pdf" `
+    -MetadataJson "$artifacts\image-line-spacing-web-renderer.json"
+  Assert-ExternalSuccess "Image line-spacing Web rendering"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-word.ps1 `
+    -InputDocx "$artifacts\image-line-spacing-inherited-exact.docx" `
+    -OutputPdf "$artifacts\image-line-spacing-inherited-exact.pdf" `
+    -MetadataJson "$artifacts\image-line-spacing-inherited-exact-renderer.json"
+  Assert-ExternalSuccess "Inherited exact Word rendering"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-word.ps1 `
+    -InputDocx "$artifacts\image-line-spacing-explicit-auto.docx" `
+    -OutputPdf "$artifacts\image-line-spacing-explicit-auto.pdf" `
+    -MetadataJson "$artifacts\image-line-spacing-explicit-auto-renderer.json"
+  Assert-ExternalSuccess "Explicit auto Word rendering"
+  python tools/render-pdf-pages.py "$artifacts\image-line-spacing-web.pdf" $imageWebPages
+  Assert-ExternalSuccess "Image Web PDF page rendering"
+  python tools/render-pdf-pages.py "$artifacts\image-line-spacing-inherited-exact.pdf" $imageExactPages
+  Assert-ExternalSuccess "Image inherited-exact PDF page rendering"
+  python tools/render-pdf-pages.py "$artifacts\image-line-spacing-explicit-auto.pdf" $imageAutoPages
+  Assert-ExternalSuccess "Image explicit-auto PDF page rendering"
+  python tools/verify-image-line-spacing.py `
+    --web-pdf "$artifacts\image-line-spacing-web.pdf" `
+    --exact-pdf "$artifacts\image-line-spacing-inherited-exact.pdf" `
+    --auto-pdf "$artifacts\image-line-spacing-explicit-auto.pdf" `
+    --web-metadata "$artifacts\image-line-spacing-web-renderer.json" `
+    --exact-metadata "$artifacts\image-line-spacing-inherited-exact-renderer.json" `
+    --auto-metadata "$artifacts\image-line-spacing-explicit-auto-renderer.json" `
+    --output evidence/image-line-spacing.json
+  Assert-ExternalSuccess "Image line-spacing evidence"
 }
 finally {
   Pop-Location

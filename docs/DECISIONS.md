@@ -27,3 +27,11 @@ Web HTML과 DOCX는 하나의 resolved model에서 생성됩니다. Edge PDF와 
 ## 7. Automatic page flow는 renderer별 결과로 측정한다
 
 명시적 page break가 없는 문서의 pagination은 현재 Edge와 Microsoft Word가 각각 수행합니다. 공통 resolved physical state가 같다는 이유로 page boundary까지 같다고 가정하지 않습니다. Page count, required content, renderer identity와 version을 fixture별 evidence로 기록하되, shared pagination engine이 없는 상태를 정확히 공개합니다.
+
+## 8. 큰 DOCX 인라인 이미지 문단은 본문 exact 줄 간격을 상속하지 않는다
+
+본문 문단의 deterministic physical line-height는 exact 규칙을 유지합니다. 그러나
+inline drawing이 있는 문단은 기본 exact 규칙을 상속하면 Word에서 실제 그림이
+line box로 clip될 수 있으므로 automatic line spacing을 명시합니다. OOXML image
+object와 extent 존재는 visible rendering 증거가 아니며, 진단 픽셀 측정과 native
+Word renderer provenance를 함께 요구합니다.

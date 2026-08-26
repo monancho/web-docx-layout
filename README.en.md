@@ -64,6 +64,7 @@ PDF is derivative renderer evidence, not the source document representation.
 - [Structural tests](src/layout.test.ts): OOXML page size, margins, exact spacing, fonts, numbering, table geometry, and page breaks
 - [DOCX package reproducibility fixture](src/docx-package-reproducibility.ts): isolates variable ZIP/core timestamps and external-hyperlink relationship IDs, then verifies bounded canonicalization produces stable bytes
 - [Renderer-led page-flow fixture](src/page-flow-fixture.ts): removes explicit page breaks and records independently produced Edge/Word pagination without pretending to provide a shared pagination engine
+- [Inline-image line-spacing fixture](src/image-line-spacing-fixture.ts): demonstrates that an image paragraph inheriting exact body line spacing is clipped in Word and verifies the explicit automatic-line-spacing correction with rendered pixels
 
 DOCX-specific twips, half-points, and DXA values remain inside the DOCX adapter.
 
@@ -88,6 +89,8 @@ These measurements cover one controlled fixture. They are not a universal fideli
 
 The separate automatic-flow fixture contains no explicit page break. With the committed 63-row table, Edge 151 produced 3 pages while native Microsoft Word 16.0 produced 2 pages; the final marker remained present in both outputs. Renderer provenance, hashes, content checks, and measurements are in [`evidence/page-flow-comparison.json`](evidence/page-flow-comparison.json). This is fixture- and version-scoped evidence that shared physical inputs do not by themselves guarantee shared pagination.
 
+The independent inline-image fixture keeps a 40 x 20 mm diagnostic PNG constant and varies only the image paragraph's line-spacing rule. In native Microsoft Word 16.0, inheriting the document default `exact` body line spacing left 22.51% of the diagnostic colors visible; explicitly setting the image paragraph to automatic line spacing restored 83.29%, matching the full Edge rendering for the measured color coverage. Structure, renderer identity, hashes, physical bounds, pixel samples, and non-claims are recorded in [`evidence/image-line-spacing.json`](evidence/image-line-spacing.json).
+
 ## Rendered result
 
 <table>
@@ -107,6 +110,7 @@ The separate automatic-flow fixture contains no explicit page break. With the co
 - A quoting bug inside an HTML `style` attribute caused Edge to use default font sizes and produced an intermediate maximum Y delta of `87.91 pt`. Inspecting actual PDF span sizes identified the defect, and a regression test now protects the fix.
 - Closing a Word document is not sufficient COM hygiene. The automation identifies its WINWORD process and checks for a residual process after cleanup.
 - Automatic page flow remains renderer-owned: a no-break fixture generated from one resolved physical state produced different Edge and Word page counts while preserving required content.
+- A DOCX inline image paragraph must explicitly override inherited exact body line spacing. Omitting `w:line` on the paragraph does not clear an exact rule inherited from the default paragraph style; the measured correction emits `w:line="240" w:lineRule="auto"` for that paragraph.
 
 See [`docs/ENGINEERING_NOTES.md`](docs/ENGINEERING_NOTES.md) for the Problem → Cause → Solution → Verification record.
 

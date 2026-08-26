@@ -9,6 +9,7 @@ import { renderWebFlow } from "./render-web.js";
 import { resolveLayout } from "./resolve.js";
 import { canonicalizeDocxPackaging, generateHyperlinkFixture } from "./docx-package-reproducibility.js";
 import { pageFlowFixture } from "./page-flow-fixture.js";
+import { renderImageLineSpacingDocx } from "./image-line-spacing-fixture.js";
 
 test("relative line height resolves once to a format-neutral physical value", () => {
   const resolved = resolveLayout(referenceFixture);
@@ -79,4 +80,20 @@ test("the page-flow fixture delegates pagination without inserting an explicit b
   assert.match(web, /Final independent flow marker remains present/);
   assert.match(documentXml, /Final independent flow marker remains present/);
   assert.throws(() => renderWebFlow(resolveLayout(referenceFixture)), /without explicit page breaks/);
+});
+
+test("inline image paragraphs explicitly override inherited exact body spacing", async () => {
+  const inheritedZip = await JSZip.loadAsync(await renderImageLineSpacingDocx("inherited-exact"));
+  const autoZip = await JSZip.loadAsync(await renderImageLineSpacingDocx("explicit-auto"));
+  const inheritedDocument = await inheritedZip.file("word/document.xml")?.async("string");
+  const autoDocument = await autoZip.file("word/document.xml")?.async("string");
+  const inheritedStyles = await inheritedZip.file("word/styles.xml")?.async("string");
+  assert.ok(inheritedDocument && autoDocument && inheritedStyles);
+  const inheritedImageParagraph = inheritedDocument.split("</w:p>").find((paragraph) => paragraph.includes("<w:drawing"));
+  const autoImageParagraph = autoDocument.split("</w:p>").find((paragraph) => paragraph.includes("<w:drawing"));
+  assert.ok(inheritedImageParagraph && autoImageParagraph);
+  assert.match(inheritedStyles, /w:line="305" w:lineRule="exact"/);
+  assert.doesNotMatch(inheritedImageParagraph, /w:lineRule=/);
+  assert.match(autoImageParagraph, /w:line="240" w:lineRule="auto"/);
+  assert.match(autoImageParagraph, /wp:extent cx="1438275" cy="723900"/);
 });

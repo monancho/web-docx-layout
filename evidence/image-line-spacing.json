@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "image-line-spacing-evidence/v1",
+  "status": "PASS",
+  "renderers": {
+    "web": {
+      "renderer": "Microsoft Edge headless print",
+      "version": "151.0.4129.107",
+      "output": "image-line-spacing-web.pdf"
+    },
+    "inheritedExact": {
+      "renderer": "Microsoft Word",
+      "version": "16.0",
+      "automationProcessIdentified": true,
+      "pageCount": 1,
+      "pageWidthPt": 595.25,
+      "pageHeightPt": 841.85,
+      "marginTopPt": 65.15,
+      "marginRightPt": 65.15,
+      "marginBottomPt": 65.15,
+      "marginLeftPt": 65.15,
+      "output": "image-line-spacing-inherited-exact.pdf"
+    },
+    "explicitAuto": {
+      "renderer": "Microsoft Word",
+      "version": "16.0",
+      "automationProcessIdentified": true,
+      "pageCount": 1,
+      "pageWidthPt": 595.25,
+      "pageHeightPt": 841.85,
+      "marginTopPt": 65.15,
+      "marginRightPt": 65.15,
+      "marginBottomPt": 65.15,
+      "marginLeftPt": 65.15,
+      "output": "image-line-spacing-explicit-auto.pdf"
+    }
+  },
+  "measurements": {
+    "web": {
+      "sha256": "05b5bf3b0898194ccd4d0472988b61f69c07999b253bfe23218c9b9263698b2d",
+      "images": [
+        {
+          "page": 1,
+          "widthPt": 113.25,
+          "heightPt": 57.0,
+          "coloredCoverage": 0.8329,
+          "samples": {
+            "blue-upper": {
+              "expected": [
+                31,
+                78,
+                121
+              ],
+              "actual": [
+                31,
+                78,
+                121
+              ],
+              "matched": true
+            },
+            "blue-lower": {
+              "expected": [
+                31,
+                78,
+                121
+              ],
+              "actual": [
+                31,
+                78,
+                121
+              ],
+              "matched": true
+            },
+            "orange-upper": {
+              "expected": [
+                217,
+                119,
+                6
+              ],
+              "actual": [
+                217,
+                119,
+                6
+              ],
+              "matched": true
+            },
+            "orange-lower": {
+              "expected": [
+                217,
+                119,
+                6
+              ],
+              "actual": [
+                217,
+                119,
+                6
+              ],
+              "matched": true
+            }
+          }
+        }
+      ]
+    },
+    "inheritedExact": {
+      "sha256": "248c96a1b4af3f7cfa997a944b3ae0077c1af02f4ca6c6c0d34460dd9ce647dc",
+      "images": [
+        {
+          "page": 1,
+          "widthPt": 113.25,
+          "heightPt": 57.0,
+          "coloredCoverage": 0.2251,
+          "samples": {
+            "blue-upper": {
+              "expected": [
+                31,
+                78,
+                121
+              ],
+              "actual": [
+                255,
+                255,
+                255
+              ],
+              "matched": false
+            },
+            "blue-lower": {
+              "expected": [
+                31,
+                78,
+                121
+              ],
+              "actual": [
+                255,
+                255,
+                255
+              ],
+              "matched": false
+            },
+            "orange-upper": {
+              "expected": [
+                217,
+                119,
+                6
+              ],
+              "actual": [
+                255,
+                255,
+                255
+              ],
+              "matched": false
+            },
+            "orange-lower": {
+              "expected": [
+                217,
+                119,
+                6
+              ],
+              "actual": [
+                255,
+                255,
+                255
+              ],
+              "matched": false
+            }
+          }
+        }
+      ]
+    },
+    "explicitAuto": {
+      "sha256": "d7b0ce6819b2bd60013bc3e496d25c24484c3280ae536bca17b776271a1d5ad3",
+      "images": [
+        {
+          "page": 1,
+          "widthPt": 113.25,
+          "heightPt": 57.0,
+          "coloredCoverage": 0.8329,
+          "samples": {
+            "blue-upper": {
+              "expected": [
+                31,
+                78,
+                121
+              ],
+              "actual": [
+                31,
+                78,
+                121
+              ],
+              "matched": true
+            },
+            "blue-lower": {
+              "expected": [
+                31,
+                78,
+                121
+              ],
+              "actual": [
+                31,
+                78,
+                121
+              ],
+              "matched": true
+            },
+            "orange-upper": {
+              "expected": [
+                217,
+                119,
+                6
+              ],
+              "actual": [
+                217,
+                119,
+                6
+              ],
+              "matched": true
+            },
+            "orange-lower": {
+              "expected": [
+                217,
+                119,
+                6
+              ],
+              "actual": [
+                217,
+                119,
+                6
+              ],
+              "matched": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "oneImageEach": true,
+    "webVisible": true,
+    "inheritedExactClips": true,
+    "explicitAutoVisible": true,
+    "physicalSize": true
+  },
+  "claim": "Inherited exact body line spacing clips the tested inline image in Word; an explicit auto line rule preserves it for this fixture and renderer version.",
+  "claimsNotMade": [
+    "arbitrary DOCX compatibility",
+    "all image formats",
+    "all Word versions",
+    "pixel-perfect Web/Word equivalence"
+  ]
+}

@@ -114,3 +114,37 @@ CSS print layout과 Microsoft Word table layout은 page-break opportunity, repea
 ### 검증
 
 Microsoft Edge 151 headless print는 3페이지, native Microsoft Word 16.0은 2페이지를 생성했습니다. 두 PDF 모두 63번째 row와 마지막 marker를 포함했고, renderer metadata와 artifact SHA-256은 [`page-flow-comparison.json`](../evidence/page-flow-comparison.json)에 기록됩니다. 이 결과는 해당 fixture와 renderer version에 한정되며, 어느 pagination이 보편적으로 옳다는 주장이나 shared pagination 구현이 아닙니다.
+
+## 7. Exact 본문 줄 간격을 상속한 Word 인라인 이미지 clipping
+
+### 문제
+
+DOCX package에는 PNG relationship, media part, 전체 `wp:extent`가 존재했지만 native
+Word PDF에서는 40 × 20 mm 이미지가 얇은 가로 띠로만 보였습니다. Package 구조나
+PDF image object 존재만 검사하면 이 실패를 PASS로 오인할 수 있습니다.
+
+### 원인
+
+문서 기본 paragraph style이 `w:lineRule="exact"`를 사용하고 이미지 문단이
+before/after spacing만 직접 지정하면, 이미지 문단은 기본 exact 줄 높이를 계속
+상속합니다. 이미지 문단에서 `w:line`을 생략하는 것은 상속된 규칙을 해제하지
+않습니다. Word는 큰 inline drawing의 전체 extent를 package/PDF object에는
+보존하면서 실제 line box 밖의 대부분을 clip했습니다.
+
+### 해결
+
+독립 fixture의 이미지 문단은 `w:line="240" w:lineRule="auto"`를 직접 기록합니다.
+본문 text paragraph의 absolute exact line-height 정책은 그대로 유지하며, 이미지
+문단만 Word가 inline drawing 높이에 맞춰 line box를 확장하도록 합니다.
+
+### 검증
+
+[`image-line-spacing-fixture.ts`](../src/image-line-spacing-fixture.ts)는 동일한 진단
+PNG로 inherited-exact와 explicit-auto DOCX를 만듭니다. Edge 151과 Word 16.0을
+실제로 렌더링한 뒤 [`verify-image-line-spacing.py`](../tools/verify-image-line-spacing.py)가
+PDF image bounds와 색상 픽셀을 측정했습니다. Exact 상속 결과의 색상 coverage는
+22.51%, explicit auto와 Edge는 각각 83.29%였습니다. 세 결과의 image object는 모두
+113.25 × 57.0 pt였으므로 object geometry만으로 visible clipping을 판별할 수 없다는
+점도 함께 증명됩니다. 전체 증거는
+[`image-line-spacing.json`](../evidence/image-line-spacing.json)에 있으며, 다른 media
+type, Word version, arbitrary DOCX 호환성은 주장하지 않습니다.
