@@ -10,6 +10,9 @@ $imageExactPages = Join-Path $root "evidence\image-line-spacing-exact-pages"
 $imageAutoPages = Join-Path $root "evidence\image-line-spacing-auto-pages"
 $listWebPages = Join-Path $root "evidence\list-numbering-web-pages"
 $listWordPages = Join-Path $root "evidence\list-numbering-word-pages"
+$tableWebPages = Join-Path $root "evidence\table-cell-spacing-web-pages"
+$tableInheritedPages = Join-Path $root "evidence\table-cell-spacing-inherited-pages"
+$tableCorrectedPages = Join-Path $root "evidence\table-cell-spacing-corrected-pages"
 
 function Assert-ExternalSuccess([string]$Step) {
   if ($LASTEXITCODE -ne 0) { throw "$Step failed with exit code $LASTEXITCODE" }
@@ -122,6 +125,36 @@ try {
     --word-metadata "$artifacts\list-numbering-word-renderer.json" `
     --output evidence/list-numbering.json
   Assert-ExternalSuccess "List numbering evidence"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-web.ps1 `
+    -InputHtml "$artifacts\table-cell-spacing.html" `
+    -OutputPdf "$artifacts\table-cell-spacing-web.pdf" `
+    -MetadataJson "$artifacts\table-cell-spacing-web-renderer.json"
+  Assert-ExternalSuccess "Table-cell-spacing Web rendering"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-word.ps1 `
+    -InputDocx "$artifacts\table-cell-spacing-inherited.docx" `
+    -OutputPdf "$artifacts\table-cell-spacing-inherited.pdf" `
+    -MetadataJson "$artifacts\table-cell-spacing-inherited-renderer.json"
+  Assert-ExternalSuccess "Table-cell-spacing inherited Microsoft Word rendering"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-word.ps1 `
+    -InputDocx "$artifacts\table-cell-spacing-corrected.docx" `
+    -OutputPdf "$artifacts\table-cell-spacing-corrected.pdf" `
+    -MetadataJson "$artifacts\table-cell-spacing-corrected-renderer.json"
+  Assert-ExternalSuccess "Table-cell-spacing corrected Microsoft Word rendering"
+  python tools/render-pdf-pages.py "$artifacts\table-cell-spacing-web.pdf" $tableWebPages
+  Assert-ExternalSuccess "Table-cell-spacing Web page rendering"
+  python tools/render-pdf-pages.py "$artifacts\table-cell-spacing-inherited.pdf" $tableInheritedPages
+  Assert-ExternalSuccess "Table-cell-spacing inherited page rendering"
+  python tools/render-pdf-pages.py "$artifacts\table-cell-spacing-corrected.pdf" $tableCorrectedPages
+  Assert-ExternalSuccess "Table-cell-spacing corrected page rendering"
+  python tools/verify-table-cell-spacing.py `
+    --web-pdf "$artifacts\table-cell-spacing-web.pdf" `
+    --inherited-pdf "$artifacts\table-cell-spacing-inherited.pdf" `
+    --corrected-pdf "$artifacts\table-cell-spacing-corrected.pdf" `
+    --web-metadata "$artifacts\table-cell-spacing-web-renderer.json" `
+    --inherited-metadata "$artifacts\table-cell-spacing-inherited-renderer.json" `
+    --corrected-metadata "$artifacts\table-cell-spacing-corrected-renderer.json" `
+    --output evidence/table-cell-spacing.json
+  Assert-ExternalSuccess "Table cell spacing evidence"
 }
 finally {
   Pop-Location

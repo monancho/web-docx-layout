@@ -11,6 +11,7 @@ import { canonicalizeDocxPackaging, generateHyperlinkFixture } from "./docx-pack
 import { pageFlowFixture } from "./page-flow-fixture.js";
 import { renderImageLineSpacingDocx } from "./image-line-spacing-fixture.js";
 import { renderListNumberingDocx, renderListNumberingWeb } from "./list-numbering-fixture.js";
+import { renderTableCellSpacingDocx } from "./table-cell-spacing-fixture.js";
 
 test("relative line height resolves once to a format-neutral physical value", () => {
   const resolved = resolveLayout(referenceFixture);
@@ -113,4 +114,16 @@ test("recursive list traversal maps the first visible list to ilvl zero and pres
   assert.match(nestedParagraph ?? "", /<w:ilvl w:val="1"/);
   assert.match(numberingXml, /<w:start w:val="4"/);
   assert.match(numberingXml, /<w:start w:val="3"/);
+});
+
+test("table cells keep block spacing outside their internal paragraph line box", async () => {
+  const inherited = await JSZip.loadAsync(await renderTableCellSpacingDocx("inherited-block-spacing"));
+  const corrected = await JSZip.loadAsync(await renderTableCellSpacingDocx("cell-zero-spacing"));
+  const inheritedXml = await inherited.file("word/document.xml")?.async("string");
+  const correctedXml = await corrected.file("word/document.xml")?.async("string");
+  assert.ok(inheritedXml && correctedXml);
+  assert.match(inheritedXml, /<w:spacing w:after="200" w:before="140" w:line="257" w:lineRule="exact"\/>/);
+  assert.match(correctedXml, /<w:spacing w:after="0" w:before="0" w:line="257" w:lineRule="exact"\/>/);
+  assert.match(correctedXml, /<w:tcMar><w:top w:type="dxa" w:w="100"\/><w:left w:type="dxa" w:w="100"\/><w:bottom w:type="dxa" w:w="100"\/><w:right w:type="dxa" w:w="100"\/><\/w:tcMar>/);
+  assert.match(correctedXml, /<w:tblGrid><w:gridCol w:w="4478"\/><w:gridCol w:w="4478"\/><\/w:tblGrid>/);
 });

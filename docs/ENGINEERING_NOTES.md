@@ -166,3 +166,31 @@ type, Word version, arbitrary DOCX 호환성은 주장하지 않습니다.
 필수 문장을 함께 검사하며 결과는
 [`list-numbering.json`](../evidence/list-numbering.json)에 기록합니다. 이 결과는 해당
 fixture와 기록된 renderer version에 한정되며 임의 목록의 동등성을 주장하지 않습니다.
+
+## 9. Table-cell paragraph spacing and Word row inflation
+
+### Problem and root cause
+
+A fixed-width two-column table used the same 5 pt cell padding and 12.825 pt exact
+line height in Web and DOCX, but Word rendered every row roughly 17 pt taller. The
+DOCX cell paragraphs also received the surrounding table block's 7 pt `before` and
+10 pt `after` spacing. Word includes those paragraph values inside each cell's row
+height; Web used block spacing outside the table and only line height plus padding
+inside cells.
+
+### Solution
+
+Keep table-level spacing separate from cell content. The independent corrected DOCX
+retains fixed table/column widths, 5 pt cell margins, and exact cell line height while
+setting each cell paragraph's `before` and `after` to zero. This is an adapter mapping
+rule, not a reason to store OOXML units in shared document state.
+
+### Verification and boundary
+
+[`table-cell-spacing-fixture.ts`](../src/table-cell-spacing-fixture.ts) generates one
+Web reference plus inherited-spacing and corrected DOCX variants. Native Edge and
+Word PDFs are measured from their border grids by
+[`verify-table-cell-spacing.py`](../tools/verify-table-cell-spacing.py). The evidence
+in [`table-cell-spacing.json`](../evidence/table-cell-spacing.json) records the before
+inflation and corrected row-height deltas with exact renderer versions. The result is
+fixture- and version-scoped; it does not claim arbitrary-table or pixel equivalence.
