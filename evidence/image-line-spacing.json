@@ -4,7 +4,7 @@
   "renderers": {
     "web": {
       "renderer": "Microsoft Edge headless print",
-      "version": "151.0.4129.107",
+      "version": "152.0.4191.53",
       "output": "image-line-spacing-web.pdf"
     },
     "inheritedExact": {
@@ -36,7 +36,7 @@
   },
   "measurements": {
     "web": {
-      "sha256": "05b5bf3b0898194ccd4d0472988b61f69c07999b253bfe23218c9b9263698b2d",
+      "sha256": "50f7473016763a201a21cc245fc4a2b32ce110ba725452be291300c665e03a63",
       "images": [
         {
           "page": 1,
@@ -101,7 +101,7 @@
       ]
     },
     "inheritedExact": {
-      "sha256": "248c96a1b4af3f7cfa997a944b3ae0077c1af02f4ca6c6c0d34460dd9ce647dc",
+      "sha256": "3750aea9e51009591cf7846b8eb2093d48ab762f51773e4e335c47778b2a7d27",
       "images": [
         {
           "page": 1,
@@ -166,7 +166,7 @@
       ]
     },
     "explicitAuto": {
-      "sha256": "d7b0ce6819b2bd60013bc3e496d25c24484c3280ae536bca17b776271a1d5ad3",
+      "sha256": "6410ce2d611ca5ada3d36af4c2bf0190fe4a1c7b22a847b1d1e5de5f67d5363b",
       "images": [
         {
           "page": 1,

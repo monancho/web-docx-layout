@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T16:15:05.215656+00:00",
+  "generatedAt": "2026-08-30T07:49:33.709249+00:00",
   "fixture": "page-flow",
   "scope": "One independent A4 table-flow fixture without an explicit page break",
   "states": {
@@ -13,7 +13,7 @@
   "renderers": {
     "web": {
       "renderer": "Microsoft Edge headless print",
-      "version": "151.0.4129.107",
+      "version": "152.0.4191.53",
       "output": "page-flow-web.pdf"
     },
     "nativeDocument": {
@@ -37,11 +37,11 @@
     },
     "webPdf": {
       "path": "page-flow-web.pdf",
-      "sha256": "fae79de8c3000d5100005dcf24a9c3e286ff24361b057fd3e0415712f9773e74"
+      "sha256": "27048b50af9f6edad76bd7b4ca25b817a2775640c723ac397e69fa74dfd7e527"
     },
     "wordPdf": {
       "path": "page-flow-word.pdf",
-      "sha256": "a9850d16c69bb4380bde315e3683ed184052c9585a8810625cf113bf03c928d0"
+      "sha256": "764721e333b3574ab829e6606b7374b8fe4b6453a0c93fb6f336c67870e43cb5"
     }
   },
   "pageCount": {

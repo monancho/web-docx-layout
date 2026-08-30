@@ -10,6 +10,7 @@ import { resolveLayout } from "./resolve.js";
 import { canonicalizeDocxPackaging, generateHyperlinkFixture } from "./docx-package-reproducibility.js";
 import { pageFlowFixture } from "./page-flow-fixture.js";
 import { renderImageLineSpacingDocx } from "./image-line-spacing-fixture.js";
+import { renderListNumberingDocx, renderListNumberingWeb } from "./list-numbering-fixture.js";
 
 test("relative line height resolves once to a format-neutral physical value", () => {
   const resolved = resolveLayout(referenceFixture);
@@ -96,4 +97,20 @@ test("inline image paragraphs explicitly override inherited exact body spacing",
   assert.doesNotMatch(inheritedImageParagraph, /w:lineRule=/);
   assert.match(autoImageParagraph, /w:line="240" w:lineRule="auto"/);
   assert.match(autoImageParagraph, /wp:extent cx="1438275" cy="723900"/);
+});
+
+test("recursive list traversal maps the first visible list to ilvl zero and preserves starts", async () => {
+  const web = renderListNumberingWeb();
+  assert.match(web, /data-list-id="outer-ordered" start="4"/);
+  assert.match(web, /data-list-id="nested-ordered" start="3"/);
+  const zip = await JSZip.loadAsync(await renderListNumberingDocx());
+  const documentXml = await zip.file("word/document.xml")?.async("string");
+  const numberingXml = await zip.file("word/numbering.xml")?.async("string");
+  assert.ok(documentXml && numberingXml);
+  const topParagraph = documentXml.split("</w:p>").find((paragraph) => paragraph.includes("Top item four"));
+  const nestedParagraph = documentXml.split("</w:p>").find((paragraph) => paragraph.includes("Nested item three"));
+  assert.match(topParagraph ?? "", /<w:ilvl w:val="0"/);
+  assert.match(nestedParagraph ?? "", /<w:ilvl w:val="1"/);
+  assert.match(numberingXml, /<w:start w:val="4"/);
+  assert.match(numberingXml, /<w:start w:val="3"/);
 });

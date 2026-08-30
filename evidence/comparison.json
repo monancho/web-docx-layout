@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T09:54:14.510662+00:00",
+  "generatedAt": "2026-08-30T07:49:23.850222+00:00",
   "fixture": "reference",
   "scope": "One committed bilingual A4 fixture",
   "states": {
@@ -12,7 +12,7 @@
   "renderers": {
     "web": {
       "renderer": "Microsoft Edge headless print",
-      "version": "151.0.4129.107",
+      "version": "152.0.4191.53",
       "output": "web.pdf"
     },
     "nativeDocument": {
@@ -32,15 +32,15 @@
   "files": {
     "docx": {
       "path": "reference.docx",
-      "sha256": "ed935ebf4351ddab1599f1835d050cdb143080b7e311220c167490a83e7d9a29"
+      "sha256": "f036481712595c1b5130490c65280556861c98be7dea318afcddfb60cd66a72a"
     },
     "webPdf": {
       "path": "web.pdf",
-      "sha256": "14928a5a7f4cd76d6b141135e4d683f37eb50f103f15a180806676b8dc8fb3e7"
+      "sha256": "102ba46752d54cc0e13148ad2814a91eeeacb7a0385e2bfd3cdbc9e8596e3e4f"
     },
     "wordPdf": {
       "path": "word.pdf",
-      "sha256": "af08697454802d6293f43c1dd2f000cd0e5559709a6b22d48d3f42567babc039"
+      "sha256": "447581a5f470de2fcdd3d7f863298b20bab6745af24a16d89fd8aea0da35c4aa"
     }
   },
   "pageCount": {

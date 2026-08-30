@@ -148,3 +148,21 @@ PDF image bounds와 색상 픽셀을 측정했습니다. Exact 상속 결과의 
 점도 함께 증명됩니다. 전체 증거는
 [`image-line-spacing.json`](../evidence/image-line-spacing.json)에 있으며, 다른 media
 type, Word version, arbitrary DOCX 호환성은 주장하지 않습니다.
+
+## 8. Recursive list depth와 Word numbering level
+
+### 문제와 원인
+
+재귀 문서 트리의 list depth와 Word numbering `ilvl`에 같은 초기값을 사용하면,
+목록 노드 진입 시 depth를 증가시키는 traversal의 최상위 목록이 `ilvl=1`로 밀립니다.
+그 결과 Word의 최상위 marker와 들여쓰기가 실제로는 두 번째 계층 규칙을 사용합니다.
+
+### 해결과 검증
+
+부모 depth를 `-1`로 시작해 첫 번째 보이는 목록을 `ilvl=0`으로 매핑합니다.
+독립 [`list-numbering-fixture.ts`](../src/list-numbering-fixture.ts)는 4부터 시작하는
+최상위 목록과 3부터 시작하는 중첩 목록을 Web `<ol start>` 및 DOCX `w:start` /
+문단별 `w:ilvl`로 생성합니다. 구조 테스트와 실제 Edge/Word PDF는 시작 번호와 모든
+필수 문장을 함께 검사하며 결과는
+[`list-numbering.json`](../evidence/list-numbering.json)에 기록합니다. 이 결과는 해당
+fixture와 기록된 renderer version에 한정되며 임의 목록의 동등성을 주장하지 않습니다.

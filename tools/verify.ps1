@@ -8,6 +8,8 @@ $flowWordPages = Join-Path $root "evidence\page-flow-word-pages"
 $imageWebPages = Join-Path $root "evidence\image-line-spacing-web-pages"
 $imageExactPages = Join-Path $root "evidence\image-line-spacing-exact-pages"
 $imageAutoPages = Join-Path $root "evidence\image-line-spacing-auto-pages"
+$listWebPages = Join-Path $root "evidence\list-numbering-web-pages"
+$listWordPages = Join-Path $root "evidence\list-numbering-word-pages"
 
 function Assert-ExternalSuccess([string]$Step) {
   if ($LASTEXITCODE -ne 0) { throw "$Step failed with exit code $LASTEXITCODE" }
@@ -99,6 +101,27 @@ try {
     --auto-metadata "$artifacts\image-line-spacing-explicit-auto-renderer.json" `
     --output evidence/image-line-spacing.json
   Assert-ExternalSuccess "Image line-spacing evidence"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-web.ps1 `
+    -InputHtml "$artifacts\list-numbering.html" `
+    -OutputPdf "$artifacts\list-numbering-web.pdf" `
+    -MetadataJson "$artifacts\list-numbering-web-renderer.json"
+  Assert-ExternalSuccess "List numbering Web rendering"
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools/render-word.ps1 `
+    -InputDocx "$artifacts\list-numbering.docx" `
+    -OutputPdf "$artifacts\list-numbering-word.pdf" `
+    -MetadataJson "$artifacts\list-numbering-word-renderer.json"
+  Assert-ExternalSuccess "List numbering Microsoft Word rendering"
+  python tools/render-pdf-pages.py "$artifacts\list-numbering-web.pdf" $listWebPages
+  Assert-ExternalSuccess "List numbering Web PDF page rendering"
+  python tools/render-pdf-pages.py "$artifacts\list-numbering-word.pdf" $listWordPages
+  Assert-ExternalSuccess "List numbering Word PDF page rendering"
+  python tools/verify-list-numbering.py `
+    --web-pdf "$artifacts\list-numbering-web.pdf" `
+    --word-pdf "$artifacts\list-numbering-word.pdf" `
+    --web-metadata "$artifacts\list-numbering-web-renderer.json" `
+    --word-metadata "$artifacts\list-numbering-word-renderer.json" `
+    --output evidence/list-numbering.json
+  Assert-ExternalSuccess "List numbering evidence"
 }
 finally {
   Pop-Location

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "list-numbering-evidence/v1",
+  "status": "PASS",
+  "checks": {
+    "webRendererIsEdge": true,
+    "wordRendererIsWord": true,
+    "requiredTextInWeb": true,
+    "requiredTextInWord": true,
+    "visibleTopStartInWeb": true,
+    "visibleTopStartInWord": true,
+    "visibleNestedStartInWeb": true,
+    "visibleNestedStartInWord": true
+  },
+  "renderers": {
+    "web": {
+      "renderer": "Microsoft Edge headless print",
+      "version": "152.0.4191.53",
+      "output": "list-numbering-web.pdf"
+    },
+    "word": {
+      "renderer": "Microsoft Word",
+      "version": "16.0",
+      "automationProcessIdentified": true,
+      "pageCount": 1,
+      "pageWidthPt": 595.3,
+      "pageHeightPt": 841.9,
+      "marginTopPt": 72,
+      "marginRightPt": 72,
+      "marginBottomPt": 72,
+      "marginLeftPt": 72,
+      "output": "list-numbering-word.pdf"
+    }
+  },
+  "claimsNotMade": [
+    "arbitrary-list fidelity",
+    "cross-renderer-version fidelity"
+  ]
+}
